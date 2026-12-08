@@ -156,10 +156,13 @@ async function pdfUrlFb(n){const ps=await Promise.all(Array.from({length:n},(_,i
 // --- okutma kaydi (oturum basina bir kez) ---
 function stamp(){const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{day:p.year+"-"+p.month+"-"+p.day,hh:String(p.hour).padStart(2,"0").slice(-2)}}
 function osKey(){const ua=navigator.userAgent||"";if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"android";return"diger"}
+// --- Sayac projesi (taplay-sayac): dolsa bile yalniz sayim durur, kartlar ve panel calismaya devam eder ---
+let DBS=null;const dbS=()=>DBS||(DBS=getFirestore(initializeApp({apiKey:"AIzaSyCS3UXr8rJW6FIQqm-Z-LGia4FdgHXHPUA",authDomain:"taplay-sayac.firebaseapp.com",projectId:"taplay-sayac",appId:"1:1055676862999:web:326d09b022e855fccdc252"},"sayac")));
 function count(ref){try{if(sessionStorage.getItem("o"+code))return Promise.resolve();sessionStorage.setItem("o"+code,"1")}catch(e){}
 const st=stamp(),o={n:increment(1),["h"+st.hh]:increment(1),[osKey()]:increment(1)};if(AUTO_EN)o.en=increment(1);
 /* gunluk kayit 65 gun sonra otomatik silinir (Firestore TTL, alan: exp) */const dy=st.day.split("-").map(Number);o.exp=new Date(Date.UTC(dy[0],dy[1]-1,dy[2])+65*864e5);
-return Promise.all([updateDoc(ref,{okutma:increment(1)}).catch(()=>{}),setDoc(doc(db,"cards",code,"gun",st.day),o,{merge:true}).catch(()=>{})])}
+/* okutma AYRI sayac projesine tek yazma olarak gider; ana projeye (kartlar, panel) okutma yazmasi yapilmaz */
+return setDoc(doc(dbS(),"gun",code+"_"+st.day),o,{merge:true}).catch(()=>{})}
 function waNum(v){let d=String(v||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===11&&d[0]==="0")d="90"+d.slice(1);else if(d.length===10&&d[0]==="5")d="90"+d;return d}
 const wait=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(r,ms))]);
 // --- vCard ---
@@ -547,12 +550,12 @@ if(st){if(st._yok)return fail(t("yeni"));if(st.aktif===false)return fail(t("nf")
 else{const s=await getDoc(ref);if(!s.exists()||s.data().aktif===false)return fail(t("nf"));d=D=s.data()}
 const T={insta:v=>"https://instagram.com/"+encodeURIComponent(v),whatsapp:v=>"https://wa.me/"+waNum(v),tiktok:v=>"https://www.tiktok.com/@"+encodeURIComponent(String(v).replace(/^@/,"")),randevu:u,wakanal:u,google:u,harita:u,web:u,menu:u,trip:u,hotels:u,tel:v=>"tel:"+String(v).replace(/[^0-9+]/g,"")};
 const ks=Object.keys(T).filter(x=>d[x]);if(d.pdfn>0)ks.push("pdf");
-if(d.git==="oyun"&&!NR){await wait(count(ref),600);location.replace("tapgame.html?c="+encodeURIComponent(code));return}
+if(d.git==="oyun"&&!NR){await wait(count(ref),1200);location.replace("tapgame.html?c="+encodeURIComponent(code));return}
 if(d.tur==="kartvizit"){await ibanAl(d,ref);await kartvizit(d,ref);return}
 if(d.tur==="sadakat"){await sadakat(d,ref);return}
 const g=(d.git==="-"||NR)?"":(d.git&&(d[d.git]||(d.git==="pdf"&&d.pdfn>0))?d.git:(!(d.iban||d.ib)&&ks.length===1?ks[0]:""));
-if(g==="pdf"){fail(t("pdfo"));const pp=pdfUrl(d.pdfn);await wait(count(ref),600);try{location.replace(await pp)}catch(e){fail(t("pdff"))}return}
-if(g&&T[g]){await wait(count(ref),600);location.replace(T[g](d[g]));return}
+if(g==="pdf"){fail(t("pdfo"));const pp=pdfUrl(d.pdfn);await wait(count(ref),1200);try{location.replace(await pp)}catch(e){fail(t("pdff"))}return}
+if(g&&T[g]){await wait(count(ref),1200);location.replace(T[g](d[g]));return}
 await ibanAl(d,ref);applyTheme(d);show();
 const nm=String(d.isletme||"").trim();$("ti").textContent=nm;$("ti").style.display=nm?"":"none";if(nm)document.title=nm;
 {const hT=d.hidetp||d.nofoot,hI=d.hideig||d.nofoot;if(hT){$("ftt").style.display="none";$("ftb").style.display="none"}if(hI){$("igl").style.display="none";$("ftb").style.display="none"}if(hT&&hI)$("ft").style.display="none"}
