@@ -421,7 +421,8 @@ const v=$("usr");v.hidden=false;["ls","ed","stats"].forEach(i=>$(i).hidden=true)
 
 const em=mkEl("input");em.type="email";em.id="u_em";em.placeholder="kisi@ornek.com";
 const rl=mkEl("select",SELCSS);rl.id="u_rl";Object.keys(ROLES).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=ROLES[k];rl.appendChild(o)});rl.value="editor";
-const info=mkEl("div","color:#6b7280;font-size:13px;line-height:1.5;margin:0 0 14px","Güvenlik için hesaplar artık panelden açılmıyor. Önce Firebase Console › Authentication › Kullanıcı ekle ile hesabı oluştur, sonra burada e-postasına yetki ver. Kişiye 'Şifre e-postası gönder' ile kendi şifresini belirlettir. İşletme sahibi için yetkiyi 'İşletme sahibi' seç ve kartın düzenleme ekranındaki 'İşletme sahibi e-postaları' kutusuna aynı e-postayı yaz.");
+const info=mkEl("div","color:#6b7280;font-size:13px;line-height:1.5;margin:0 0 14px","İşletme sahibi eklemek için yukarıdaki düğmeyi kullan: yetki, kart seçimi, şifre e-postası ve davet mesajı tek ekranda. Ekip üyeleri (editör, izleyici) için: önce Firebase Console › Authentication › Kullanıcı ekle ile hesabı oluştur, sonra burada e-postasına yetki ver ve 'Şifre e-postası gönder'e bas.");
+const sx=mkEl("button",null,"＋ İşletme sahibi ekle");sx.type="button";sx.className="b";sx.style.cssText="margin:0 0 14px";sx.onclick=sahipEkleView;v.appendChild(sx);
 const b1=mkEl("button",null,"Yetki ver");b1.className="b";b1.onclick=addUser;
 const b3=mkEl("button",null,"Geri");b3.className="b b2";b3.onclick=()=>goView("kartlar");
 const res=mkEl("div","color:#4d6b00;font-size:14px;margin:10px 0;word-break:break-all");res.id="u_res";
@@ -444,10 +445,99 @@ const d=mkEl("div");d.className="it";const r=mkEl("div");r.className="row";r.app
 const sel=mkEl("select","background:#fff;color:#15171c;border:1px solid #d6dae1;border-radius:12px;padding:8px");Object.keys(ROLES).forEach(k=>{const o=document.createElement("option");o.value=k;o.textContent=k;sel.appendChild(o)});sel.value=u.role||"izleyici";
 sel.onchange=async()=>{if(u.id===(auth.currentUser.email||"").toLowerCase()&&sel.value!=="yonetici"){sel.value=u.role;msg("Kendi yönetici yetkini düşüremezsin");return}try{await updateDoc(doc(db,"users",u.id),{role:sel.value});msg("Yetki güncellendi ✓")}catch(x){msg("Güncellenemedi: "+(x.code||x.message))}};
 r.appendChild(sel);d.appendChild(r);
+if(u.role==="sahip"){const {F,C}=shKartlari(String(u.id).toLowerCase()),t=F.map(x=>"Firma: "+x).concat(C.map(c=>kartAd(c)));d.appendChild(mkEl("div","color:#6b7280;font-size:12.5px;margin:6px 0 8px;overflow-wrap:anywhere",t.length?"Gördüğü kartlar: "+t.join(" · "):"Henüz hiçbir karta atanmadı."))}
 const rb=mkEl("button",null,"Şifre e-postası gönder");rb.className="b b2";rb.onclick=async()=>{try{await sendPasswordResetEmail(auth,u.id);msg("Şifre belirleme e-postası gönderildi ✓ "+u.id)}catch(x){msg("Gönderilemedi: "+(x.code||x.message))}};
-const del=mkEl("button",null,"Yetkiyi kaldır");del.className="b bd";del.onclick=async()=>{if(u.id===(auth.currentUser.email||"").toLowerCase()){msg("Kendi yetkini kaldıramazsın");return}if(confirm(u.id+" panele girişten çıkarılsın mı?")){try{await deleteDoc(doc(db,"users",u.id));msg("Yetki kaldırıldı ✓ "+u.id);usersList()}catch(x){msg("Kaldırılamadı: "+(x.code||x.message))}}};
+const del=mkEl("button",null,u.role==="sahip"?"Erişimi kaldır":"Yetkiyi kaldır");del.className="b bd";del.onclick=async()=>{if(u.role==="sahip"&&u.id!==(auth.currentUser.email||"").toLowerCase()){await sahipKaldir(String(u.id).toLowerCase());return}if(u.id===(auth.currentUser.email||"").toLowerCase()){msg("Kendi yetkini kaldıramazsın");return}if(confirm(u.id+" panele girişten çıkarılsın mı?")){try{await deleteDoc(doc(db,"users",u.id));msg("Yetki kaldırıldı ✓ "+u.id);usersList()}catch(x){msg("Kaldırılamadı: "+(x.code||x.message))}}};
 d.appendChild(rb);d.appendChild(del);lst.appendChild(d)})
 }catch(x){lst.textContent="Liste okunamadı: "+(x.code||x.message)}}
+// ================== ISLETME SAHIBI EKLE (yalniz yonetici) ==================
+// Tek formda: yetki (users/{e-posta}) + kart/firma sahipligi (mevcut cUpd / firmOwnersSave ile) + sifre e-postasi + davet metni.
+// Hesap Firebase Console'da acilir (panelden hesap acmak icin herkese kayit izni gerekir; bilerek kapali).
+// Tum yazilar textContent ile basilir; e-posta bicimi kontrol edilir.
+const PANEL_URL="https://taplay.com.tr/yonetim.html",AUTH_CONSOLE="https://console.firebase.google.com/project/taplay-c75bf/authentication/users";
+const EMRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Secilebilir hedefler: firmalar, firmasiz isletme kartlari, oyun mekanlari, kartvizitler
+function shHedefler(){const H=[];
+ [...groupsOf().values()].sort((a,b)=>a.t.localeCompare(b.t,"tr")).forEach(g=>H.push({tip:"f",k:"f:"+g.k,ad:g.t,alt:"Firma · "+g.items.length+" kart (sonradan eklenecekler dahil)",g}));
+ ALL.filter(c=>!String(c.grup||"").trim()).forEach(c=>H.push({tip:"c",k:"c:"+c.id,ad:kartAd(c),alt:"İşletme kartı · "+c.id,cards:[c]}));
+ const M=new Map();GAME.forEach(c=>{const k=String(c.mekan||c.id);if(!M.has(k))M.set(k,{ad:String(c.mekanAd||c.isletme||k),items:[]});M.get(k).items.push(c)});
+ [...M.entries()].forEach(([k,v])=>H.push({tip:"c",k:"m:"+k,ad:v.ad,alt:"Oyun mekânı · "+v.items.length+" masa",cards:v.items}));
+ KVC.forEach(c=>H.push({tip:"c",k:"c:"+c.id,ad:kartAd(c),alt:"Dijital kartvizit · "+c.id,cards:[c]}));
+ return H}
+// Bir sahibin gordugu kartlar (firma sahipligi + karta ozel)
+function shKartlari(em){const F=[],C=[];FIRMS.forEach((list,k)=>{if(list.includes(em)){const g=groupsOf().get(k);F.push(g?g.t:k)}});
+ ALL.concat(GAME,KVC).forEach(c=>{if(cardOwnK(c.id).includes(em))C.push(c)});return {F,C}}
+async function shKartaEkle(c,em){const k=cardOwnK(c.id);if(k.includes(em)||firmOwners(c.grup).includes(em))return;await cUpd(doc(db,"cards",c.id),{sahipler:k.concat(em)})}
+function shDavet(em){return "Merhaba, TaPlay işletme paneliniz hazır.\n\n1) "+em+" adresine \"şifre belirleme\" e-postası gönderdik. Gelen kutunuzda yoksa Spam / Gereksiz klasörüne de bakın.\n2) E-postadaki bağlantıyla kendi şifrenizi belirleyin.\n3) Panele girin: "+PANEL_URL+"\n\nPanelde kartınızın bilgilerini güncelleyebilir ve okutma istatistiklerini görebilirsiniz."}
+async function shKopyala(t){try{await navigator.clipboard.writeText(t);tst("Kopyalandı ✓",true)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");tst("Kopyalandı ✓",true)}catch(x){tst("Kopyalanamadı; metni elle seç",false)}a.remove()}}
+function shSonuc(v,em,ozet){v.textContent="";
+ const box=mkEl("div");box.className="tgcard";box.style.maxWidth="640px";v.appendChild(box);
+ box.appendChild(mkEl("div","font-weight:750;font-size:17px;margin-bottom:6px","İşletme sahibi eklendi ✓"));
+ ozet.forEach(t=>box.appendChild(mkEl("div","font-size:13.5px;color:var(--mu);margin:2px 0","• "+t)));
+ box.appendChild(mkEl("label","margin-top:14px;display:block","Davet mesajı (WhatsApp ya da SMS ile gönder)"));
+ const ta=document.createElement("textarea");ta.readOnly=true;ta.value=shDavet(em);ta.style.cssText="width:100%;min-height:190px;box-sizing:border-box;font:inherit;font-size:14px;line-height:1.45;padding:12px;border:1px solid var(--ln2);border-radius:12px;background:var(--pn);color:var(--tx)";box.appendChild(ta);
+ const r=mkEl("div","display:flex;gap:8px;flex-wrap:wrap;margin-top:10px");box.appendChild(r);
+ const b1=mkEl("button",null,"Kopyala");b1.type="button";b1.className="b";b1.onclick=()=>shKopyala(ta.value);r.appendChild(b1);
+ const b2=mkEl("button",null,"WhatsApp'ta paylaş");b2.type="button";b2.className="b b2";b2.onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(ta.value),"_blank","noopener");r.appendChild(b2);
+ const b3=mkEl("button",null,"Kullanıcılara dön");b3.type="button";b3.className="b b2";b3.onclick=usersView;r.appendChild(b3)}
+function sahipEkleView(){if(ROLE!=="yonetici")return;const v=$("usr");v.hidden=false;["ls","ed","stats"].forEach(i=>$(i).hidden=true);setNav("us");v.textContent="";msg("");
+ const box=mkEl("div");box.className="tgcard";box.style.maxWidth="640px";v.appendChild(box);
+ box.appendChild(mkEl("div","font-weight:750;font-size:17px;margin-bottom:4px","İşletme sahibi ekle"));
+ box.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:14px","Sahip, sadece seçtiğin kartları ya da firmaları panelde görür ve düzenler. Şifresini kendisi belirler; sen hiç görmezsin."));
+ // 1) hesap
+ box.appendChild(mkEl("div","font-weight:700;font-size:14px;margin:6px 0 4px","1. Firebase'de hesabı aç"));
+ box.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:8px","Aşağıdaki linkte \"Add user\" (Kullanıcı ekle) ile e-postayı yaz; şifre kutusuna rastgele uzun bir şey yaz (kişi kendi şifresini e-postayla belirleyecek). Hesap zaten varsa bu adımı geç."));
+ const cl=mkEl("button",null,"Firebase kullanıcı sayfasını aç ↗");cl.type="button";cl.className="b b2";cl.onclick=()=>window.open(AUTH_CONSOLE,"_blank","noopener");box.appendChild(cl);
+ const okL=mkEl("label","display:flex;gap:8px;align-items:center;margin:10px 0 14px;font-size:14px;cursor:pointer");const ok=document.createElement("input");ok.type="checkbox";okL.appendChild(ok);okL.appendChild(document.createTextNode("Hesabı açtım (ya da zaten var)"));box.appendChild(okL);
+ // 2) e-posta
+ box.appendChild(mkEl("div","font-weight:700;font-size:14px;margin:6px 0 4px","2. E-posta"));
+ const em=document.createElement("input");em.type="email";em.placeholder="sahip@isletme.com";em.autocomplete="off";em.maxLength=120;box.appendChild(em);
+ // 3) kartlar
+ box.appendChild(mkEl("div","font-weight:700;font-size:14px;margin:10px 0 4px","3. Göreceği kartlar"));
+ const ara=document.createElement("input");ara.type="search";ara.placeholder="Firma ya da kart ara…";box.appendChild(ara);
+ const H=shHedefler(),SEL=new Set(),lst=mkEl("div","max-height:340px;overflow:auto;border:1px solid var(--ln);border-radius:12px;padding:4px 10px;margin-bottom:6px");box.appendChild(lst);
+ const say=mkEl("div","color:var(--mu);font-size:12.5px;margin-bottom:12px","");box.appendChild(say);
+ const sayGuncel=()=>{let n=0;H.forEach(h=>{if(SEL.has(h.k))n+=h.tip==="f"?h.g.items.length:h.cards.length});say.textContent=SEL.size?SEL.size+" seçim · "+n+" kart":"Henüz seçim yok"};
+ const ciz=()=>{lst.textContent="";const q=norm(ara.value.trim());const G=H.filter(h=>!q||norm(h.ad+" "+h.alt).includes(q));
+  if(!G.length){lst.appendChild(mkEl("div","color:var(--mu);font-size:13px;padding:10px 0","Sonuç yok"));return}
+  G.forEach(h=>{const l=mkEl("label","display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--ln);cursor:pointer");const c=document.createElement("input");c.type="checkbox";c.checked=SEL.has(h.k);c.style.marginTop="2px";c.onchange=()=>{c.checked?SEL.add(h.k):SEL.delete(h.k);sayGuncel()};l.appendChild(c);
+   const w=mkEl("div","min-width:0");w.appendChild(mkEl("div","font-size:14px;font-weight:600;overflow-wrap:anywhere",h.ad));w.appendChild(mkEl("div","font-size:12px;color:var(--mu)",h.alt));l.appendChild(w);lst.appendChild(l)});
+  if(lst.firstChild)lst.firstChild.style.borderTop="0"};
+ ara.oninput=ciz;ciz();sayGuncel();
+ const r=mkEl("div","display:flex;gap:8px;flex-wrap:wrap");box.appendChild(r);
+ const go=mkEl("button",null,"Sahibi ekle");go.type="button";go.className="b";r.appendChild(go);
+ const gb=mkEl("button",null,"Vazgeç");gb.type="button";gb.className="b b2";gb.onclick=usersView;r.appendChild(gb);
+ go.onclick=async()=>{const e=em.value.trim().toLowerCase(),me=(auth.currentUser&&auth.currentUser.email||"").toLowerCase();
+  if(!ok.checked){msg("Önce Firebase'de hesabı açıp \"Hesabı açtım\" kutusunu işaretle");return}
+  if(!EMRE.test(e)||e.length>120){msg("Geçerli bir e-posta yaz");em.focus();return}
+  if(e===me){msg("Kendini işletme sahibi yapamazsın");return}
+  if(!SEL.size){msg("En az bir kart ya da firma seç");return}
+  const sec=H.filter(h=>SEL.has(h.k));
+  if(!confirm(e+" şu kartları görecek ve düzenleyebilecek:\n\n"+sec.map(h=>"• "+h.ad).join("\n")+"\n\nDevam edilsin mi?"))return;
+  go.disabled=true;const ozet=[];
+  try{const us=await getDoc(doc(db,"users",e)),rol=us.exists()?String(us.data().role||""):"";
+   if(rol==="kasiyer"){msg("Bu e-posta kasiyer olarak kayıtlı; kasiyer aynı zamanda işletme sahibi olamaz.");go.disabled=false;return}
+   if(rol&&rol!=="sahip"){ozet.push("Bu kişinin zaten \""+(ROLES[rol]||rol)+"\" yetkisi var; yetkisi değiştirilmedi (düşürülmedi).")}
+   else if(!rol){await setDoc(doc(db,"users",e),{email:e,role:"sahip",olusturma:serverTimestamp()});ozet.push("İşletme sahibi yetkisi verildi.")}
+   else ozet.push("Kişi zaten işletme sahibiydi; yeni kartlar eklendi.");
+   let n=0,tot=sec.length;
+   for(const h of sec){n++;msg("Kaydediliyor "+n+"/"+tot+"...");
+    if(h.tip==="f"){const cur=FIRMS.has(h.g.k)?FIRMS.get(h.g.k):grpOwners(h.g.k);if(!cur.includes(e))await firmOwnersSave(h.g,cur.concat(e))}
+    else for(const c of h.cards)await shKartaEkle(c,e)}
+   ozet.push(sec.length+" seçim kaydedildi: "+sec.map(h=>h.ad).join(", ").slice(0,300));
+   msg("");tst("Kaydedildi ✓",true);
+   try{await sendPasswordResetEmail(auth,e);ozet.push("Şifre belirleme e-postası gönderildi.")}catch(x){ozet.push("Şifre e-postası gönderilemedi ("+(x.code||x.message)+"); Kullanıcılar listesinden tekrar gönderebilirsin.")}
+   await load0();shSonuc($("usr"),e,ozet)}
+  catch(x){go.disabled=false;msg("Kaydedilemedi: "+(x.code||x.message))}}}
+// Sahibin erisimini tamamen kaldir: firma ve kart sahipliklerinden cikar, yetkisini sil
+async function sahipKaldir(em){if(ROLE!=="yonetici")return;const {F,C}=shKartlari(em);
+ if(!confirm(em+" panele girişten çıkarılacak ve "+(F.length+C.length)+" firma/karttan sahip olarak kaldırılacak. Devam edilsin mi?"))return;
+ try{let n=0;const G=groupsOf();
+  for(const [k,list] of [...FIRMS.entries()]){if(!list.includes(em))continue;const g=G.get(k);
+   if(g)await firmOwnersSave(g,list.filter(m=>m!==em));else{await setDoc(doc(db,"firma",fdocId(k)),{ad:k,e:list.filter(m=>m!==em)});FIRMS.set(k,list.filter(m=>m!==em))}}
+  for(const c of C){n++;msg("Kaldırılıyor "+n+"/"+C.length+"...");await cUpd(doc(db,"cards",c.id),{sahipler:cardOwnK(c.id).filter(m=>m!==em)})}
+  await deleteDoc(doc(db,"users",em));msg("");tst("Erişim kaldırıldı ✓ "+em,true);await load0();usersView()}
+ catch(x){msg("Kaldırılamadı: "+(x.code||x.message))}}
 $("us").onclick=usersView;$("ib").onclick=syncIbans;
 let LOADN=0;async function load(){const my=++LOADN;const ls=$("ls");if(ls&&!ALL.length&&!GAME.length)ls.innerHTML='<div class="tgload"><span></span>Kartlar yükleniyor…</div>';let done=false;const run=()=>load0().then(()=>{done=true;if(HMRES){HMRES();HMRES=null}});run();for(let i=0;i<3;i++){await new Promise(r=>setTimeout(r,8000));if(done||my!==LOADN)return;msg("Bağlantı yavaş, tekrar deneniyor...");run()}}
 async function load0(){try{const em=(auth.currentUser&&auth.currentUser.email||"").toLowerCase();const s=await cardsLoad(em);const DOCS=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.etiket||a.isletme||"").localeCompare(b.etiket||b.isletme||"","tr"));GAME=DOCS.filter(c=>c.tur==="oyun");KVC=DOCS.filter(c=>c.tur==="kartvizit");SDC=DOCS.filter(c=>c.tur==="sadakat");ALL=DOCS.filter(c=>c.tur!=="oyun"&&c.tur!=="kartvizit"&&c.tur!=="sadakat");draw();stats();tgCount();kvCount();lgCount();shCount();setTimeout(iToplamlar,0);if(!$("kv").hidden){kvView()}else if(isOwner()&&!ALL.length&&!GAME.length&&KVC.length&&$("ed").hidden&&$("tg").hidden){KVV=KVC.length===1?{mode:"edit",id:KVC[0].id}:{mode:"list",id:null};goView("kv")}else if(!$("tg").hidden){if($("n_od").classList.contains("on"))odulView();else tgView()}else if(isOwner()&&!ALL.length&&GAME.length&&$("ed").hidden)goView("tg");else if(isOwner()&&ALL.length===1&&$("ed").hidden)edit(ALL[0].id,ALL[0])}catch(e){msg("Liste okunamadı: kurallarda e-postanı kontrol et")}}
