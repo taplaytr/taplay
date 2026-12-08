@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src https://*.googleapis.com; img-src 'self' data: blob:; style-src 'unsafe-inline'; frame-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src 'self' https://*.googleapis.com; img-src 'self' data: blob:; style-src 'unsafe-inline'; frame-src blob:; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0b0b0c">
 <title>TaPlay</title>
 <style>
@@ -93,14 +93,14 @@ const NR=Q.get("p")==="1";
 const AUTO_EN=!/^tr/i.test(navigator.language||"tr");
 let LANG=(()=>{try{const s=localStorage.getItem("tp_lang");if(s==="tr"||s==="en")return s}catch(e){}return AUTO_EN?"en":"tr"})();
 const S={
- tr:{nf:"Bilgi bulunamadı",err:"Bağlantı hatası, tekrar deneyin",pdfo:"PDF açılıyor...",pdff:"PDF açılamadı, tekrar deneyin",
+ tr:{nf:"Bilgi bulunamadı",yeni:"Kart bulunamadı. Kart yeni hazırlandıysa birkaç dakika sonra tekrar deneyin.",err:"Bağlantı hatası, tekrar deneyin",pdfo:"PDF açılıyor...",pdff:"PDF açılamadı, tekrar deneyin",
   rd:["Randevu Al","Online randevu oluştur"],wa:["WhatsApp","Mesaj gönder"],wk:["WhatsApp Kanalımız","Duyuruları takip et"],gg:["Google'da Yorum Yap","Deneyimini paylaş"],
   mp:["Konum / Yol Tarifi","Haritada aç"],web:["Web Sitemiz",""],mn:["Menü","Menüyü görüntüle"],pdf:["PDF'i Aç","Menü / katalog"],tr:["Tripadvisor","Yorumlar"],ht:["Hotels.com'da Yorum Yap","Konaklamanı değerlendir"],tel:["Bizimle İletişime Geçin","Bizi arayın"],
   vc:["Rehbere Ekle","Kişilere kaydet"],vcok:"Kişi dosyası indirildi, açıp kaydedin",vcerr:"Kaydedilemedi, tekrar deneyin",opening:"Açılıyor...",openf:"Açılamadı, tekrar deneyin",
   bank:"Banka Havale / EFT",holder:"Alıcı Adı / Ticari Unvan",copy:"Kopyala",cpn:"Alıcı adı kopyalandı ✓",cpi:"IBAN kopyalandı ✓",sel:"Seçerek kopyalayın",
   warn:"⚠️ <b>Güvenliğiniz için:</b> Havale/EFT yapmadan önce banka uygulamanızda çıkan alıcı adının yukarıdaki ad ile aynı olduğunu kontrol edin. Bilgilerin doğruluğunu ödeme yapacağınız kurumla da ayrıca teyit edin. Farklıysa ya da emin değilseniz para göndermeyin.",
   foot:"Bu sayfa <b>TAPLAY</b> tarafından hazırlanmıştır."},
- en:{nf:"Not found",err:"Connection error, please try again",pdfo:"Opening PDF...",pdff:"Couldn't open the PDF, please try again",
+ en:{nf:"Not found",yeni:"Card not found. If it was just set up, please try again in a few minutes.",err:"Connection error, please try again",pdfo:"Opening PDF...",pdff:"Couldn't open the PDF, please try again",
   rd:["Book an Appointment","Book online"],wa:["WhatsApp","Send a message"],wk:["Our WhatsApp Channel","Follow our updates"],gg:["Review us on Google","Share your experience"],
   mp:["Location / Directions","Open in Maps"],web:["Our Website",""],mn:["Menu","View the menu"],pdf:["Open PDF","Menu / catalogue"],tr:["Tripadvisor","Reviews"],ht:["Review us on Hotels.com","Rate your stay"],tel:["Contact Us","Give us a call"],
   vc:["Save Contact","Add to your contacts"],vcok:"Contact file downloaded, open it to save",vcerr:"Couldn't save, please try again",opening:"Opening...",openf:"Couldn't open, please try again",
@@ -137,7 +137,22 @@ const u=s=>"https://"+String(s||"").trim().replace(/^https?:\/\//i,"");
 const LIGHT={beyaz:1,krem:1,pudra:1};
 function applyTheme(d){const th=String(d.tema||(d.light?"beyaz":"")).replace(/[^a-z]/g,"");if(th)document.body.classList.add("th-"+th);if(LIGHT[th])document.body.classList.add("light");document.body.dataset.mode=LIGHT[th]?"light":"dark";const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.body).getPropertyValue("--bg2").trim()||"#0b0b0c"}
 function trimImg(img){try{const w=img.naturalWidth,h=img.naturalHeight,c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");x.drawImage(img,0,0);const dt=x.getImageData(0,0,w,h).data;let tp=h,b=-1,l=w,r=-1,sl=0,ss=0,n=0,tn=0;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=(j*w+i)*4;if(dt[q+3]>16){if(j<tp)tp=j;if(j>b)b=j;if(i<l)l=i;if(i>r)r=i;const R=dt[q],G=dt[q+1],B=dt[q+2];sl+=(.299*R+.587*G+.114*B)/255;ss+=(Math.max(R,G,B)-Math.min(R,G,B))/255;n++}else tn++}if(n&&tn/(w*h)>.1){const lum=sl/n,sat=ss/n,lm=document.body.dataset.mode==="light";if(sat<.14){if(lm&&lum>.8)img.style.filter="brightness(0)";else if(!lm&&lum<.2)img.style.filter="brightness(0) invert(1)"}}if(b<0||(l===0&&tp===0&&r===w-1&&b===h-1))return;const cw=r-l+1,ch=b-tp+1,o=document.createElement("canvas");o.width=cw;o.height=ch;o.getContext("2d").drawImage(img,l,tp,cw,ch,0,0,cw,ch);img.src=o.toDataURL("image/png")}catch(e){}}
-async function pdfUrl(n){const ps=await Promise.all(Array.from({length:n},(_,i)=>getDoc(doc(db,"files",code+"_"+i))));return URL.createObjectURL(new Blob(ps.map(p=>p.data().b.toUint8Array()),{type:"application/pdf"}))}
+// --- GitHub'daki sifreli kart dosyasi (okutmada Firebase okumasi harcamaz) ---
+// Dosya adi ve anahtar kart kodundan PBKDF2 ile turetilir; dosya yoksa ya da acilmazsa Firebase'e donulur.
+const KART_DIR="kart/";let SK=null,ST=null;
+const b64u=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function skAnahtar(c){const te=new TextEncoder(),km=await crypto.subtle.importKey("raw",te.encode(c),"PBKDF2",false,["deriveBits"]);
+ const b=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:te.encode("taplay-kart-v1"),iterations:100000},km,384));
+ return{id:[...b.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join(""),key:await crypto.subtle.importKey("raw",b.slice(16,48),"AES-GCM",false,["decrypt"])}}
+async function skCoz(txt){const o=JSON.parse(txt);if(!o||o.v!==1)throw new Error("v");return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64u(o.iv)},SK.key,b64u(o.d)))}
+async function skGetir(ad,ms){const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms||5000);try{const r=await fetch(KART_DIR+ad,{cache:"no-cache",signal:ac.signal});if(r.status===404)return 404;if(!r.ok)return null;return await skCoz(await r.text())}finally{clearTimeout(tm)}}
+async function statikAl(){try{if(!window.crypto||!crypto.subtle)return null;SK=await skAnahtar(code);const b=await skGetir(SK.id+".json");
+ if(b===404){/* tum kartlar yayindaysa olmayan kod icin Firebase'e sorulmaz (bot korumasi) */try{const r=await fetch(KART_DIR+"hazir.json",{cache:"no-cache"});const h=r.ok?await r.json():null;if(h&&h.tam===true)return{aktif:false,_yok:1}}catch(e){}return null}
+ if(!b)return null;const o=JSON.parse(new TextDecoder().decode(b));if(!o||typeof o!=="object")return null;ST=o;return o}catch(e){ST=null;return null}}
+async function pdfUrl(n){if(ST&&SK){const b=await skGetir(SK.id+".pdf.json",20000);if(b&&b!==404)return URL.createObjectURL(new Blob([b],{type:"application/pdf"}))}return pdfUrlFb(n)}
+// IBAN, alici adi ve banka sifreli dosyaya konmaz (toplu sizinti riski). Kartta IBAN varsa (ib) yalniz bunlar Firebase'den 1 okumayla alinir; ulasilamazsa kart IBAN bolumu olmadan acilir.
+async function ibanAl(d,ref){if(!ST||d!==ST||!d.ib||d.iban)return;try{const s=await Promise.race([getDoc(ref),new Promise((_,j)=>setTimeout(()=>j(0),4000))]);if(s&&s.exists()){const x=s.data();for(const k of["iban","ad","banka"])if(typeof x[k]==="string")d[k]=x[k]}}catch(e){}}
+async function pdfUrlFb(n){const ps=await Promise.all(Array.from({length:n},(_,i)=>getDoc(doc(db,"files",code+"_"+i))));return URL.createObjectURL(new Blob(ps.map(p=>p.data().b.toUint8Array()),{type:"application/pdf"}))}
 // --- okutma kaydi (oturum basina bir kez) ---
 function stamp(){const p={};new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);return{day:p.year+"-"+p.month+"-"+p.day,hh:String(p.hour).padStart(2,"0").slice(-2)}}
 function osKey(){const ua=navigator.userAgent||"";if(/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))return"ios";if(/Android/i.test(ua))return"android";return"diger"}
@@ -309,8 +324,9 @@ function kvRender(){const d=KV.d;document.documentElement.lang=LANG;let R=$("KV"
 }
 async function kartvizit(d,ref){KV.d=d;KV.ref=ref;$("W").style.visibility="visible";$("W").style.display="none";
  const st=document.createElement("style");st.textContent=KV_CSS;document.head.appendChild(st);document.body.classList.add("kvbody");
- const gets=[];if(d.hasfoto)gets.push(getDoc(doc(db,"files",code+"_foto")).then(c=>{const x=c.exists()?c.data().u:"";if(isImg(x))KV.foto=x}).catch(()=>{}));
- if(d.hascover)gets.push(getDoc(doc(db,"files",code+"_cover")).then(c=>{const x=c.exists()?c.data().u:"";if(isImg(x))KV.cover=x}).catch(()=>{}));
+ const gets=[];if(ST){if(isImg(ST._foto))KV.foto=ST._foto;if(isImg(ST._cover))KV.cover=ST._cover}
+ else{if(d.hasfoto)gets.push(getDoc(doc(db,"files",code+"_foto")).then(c=>{const x=c.exists()?c.data().u:"";if(isImg(x))KV.foto=x}).catch(()=>{}));
+ if(d.hascover)gets.push(getDoc(doc(db,"files",code+"_cover")).then(c=>{const x=c.exists()?c.data().u:"";if(isImg(x))KV.cover=x}).catch(()=>{}))}
  await Promise.race([Promise.all(gets),new Promise(r=>setTimeout(r,2500))]);
  kvRender();if(!NR)count(ref);
  if(gets.length)Promise.all(gets).then(()=>{if(!$("KV").querySelector(".kvav img")&&KV.foto||!$("KV").querySelector(".kvcvi")&&KV.cover)kvRender()});
@@ -525,25 +541,27 @@ async function sdCode(btn){btn.disabled=true;btn.textContent="Kod alınıyor…"
 (async()=>{
 if(!code)return fail(t("nf"));
 try{
-const ref=doc(db,"cards",code),s=await getDoc(ref);
-if(!s.exists()||s.data().aktif===false)return fail(t("nf"));
-const d=D=s.data();
+const ref=doc(db,"cards",code);let d;
+const st=await statikAl();
+if(st){if(st._yok)return fail(t("yeni"));if(st.aktif===false)return fail(t("nf"));d=D=st}
+else{const s=await getDoc(ref);if(!s.exists()||s.data().aktif===false)return fail(t("nf"));d=D=s.data()}
 const T={insta:v=>"https://instagram.com/"+encodeURIComponent(v),whatsapp:v=>"https://wa.me/"+waNum(v),tiktok:v=>"https://www.tiktok.com/@"+encodeURIComponent(String(v).replace(/^@/,"")),randevu:u,wakanal:u,google:u,harita:u,web:u,menu:u,trip:u,hotels:u,tel:v=>"tel:"+String(v).replace(/[^0-9+]/g,"")};
 const ks=Object.keys(T).filter(x=>d[x]);if(d.pdfn>0)ks.push("pdf");
 if(d.git==="oyun"&&!NR){await wait(count(ref),600);location.replace("tapgame.html?c="+encodeURIComponent(code));return}
-if(d.tur==="kartvizit"){await kartvizit(d,ref);return}
+if(d.tur==="kartvizit"){await ibanAl(d,ref);await kartvizit(d,ref);return}
 if(d.tur==="sadakat"){await sadakat(d,ref);return}
-const g=(d.git==="-"||NR)?"":(d.git&&(d[d.git]||(d.git==="pdf"&&d.pdfn>0))?d.git:(!d.iban&&ks.length===1?ks[0]:""));
+const g=(d.git==="-"||NR)?"":(d.git&&(d[d.git]||(d.git==="pdf"&&d.pdfn>0))?d.git:(!(d.iban||d.ib)&&ks.length===1?ks[0]:""));
 if(g==="pdf"){fail(t("pdfo"));const pp=pdfUrl(d.pdfn);await wait(count(ref),600);try{location.replace(await pp)}catch(e){fail(t("pdff"))}return}
 if(g&&T[g]){await wait(count(ref),600);location.replace(T[g](d[g]));return}
-applyTheme(d);show();
+await ibanAl(d,ref);applyTheme(d);show();
 const nm=String(d.isletme||"").trim();$("ti").textContent=nm;$("ti").style.display=nm?"":"none";if(nm)document.title=nm;
 {const hT=d.hidetp||d.nofoot,hI=d.hideig||d.nofoot;if(hT){$("ftt").style.display="none";$("ftb").style.display="none"}if(hI){$("igl").style.display="none";$("ftb").style.display="none"}if(hT&&hI)$("ft").style.display="none"}
 let LG=d.logo;if(typeof LG==="string"&&LG[0]==="@"){LG=await Promise.race([getDoc(doc(db,"files",(LG.slice(1)||code)+"_logo")).then(x=>x.exists()?x.data().u:"").catch(()=>""),new Promise(r=>setTimeout(()=>r(""),3000))])}
 if(typeof LG==="string"&&/^data:image\/(png|webp|jpeg);base64,/.test(LG)){$("lg").onload=function(){this.onload=null;trimImg(this)};$("lg").src=LG;$("lg").style.display="block"}
 $("su").textContent=d.slogan||"";$("su").style.display=d.slogan?"":"none";
 if(!nm&&!d.slogan&&$("lg").style.display!=="block"&&!d.hascover)$("hd").style.display="none";
-if(d.hascover){getDoc(doc(db,"files",code+"_cover")).then(c=>{const x=c.exists()?c.data().u:"";if(typeof x==="string"&&/^data:image\/(png|webp|jpeg);base64,/.test(x)){$("cv").src=x;$("cv").style.display="block";$("hd").classList.add("hc")}}).catch(()=>{})}
+if(d.hascover&&ST&&typeof ST._cover==="string"){const x=ST._cover;if(/^data:image\/(png|webp|jpeg);base64,/.test(x)){$("cv").src=x;$("cv").style.display="block";$("hd").classList.add("hc")}}
+else if(d.hascover){getDoc(doc(db,"files",code+"_cover")).then(c=>{const x=c.exists()?c.data().u:"";if(typeof x==="string"&&/^data:image\/(png|webp|jpeg);base64,/.test(x)){$("cv").src=x;$("cv").style.display="block";$("hd").classList.add("hc")}}).catch(()=>{})}
 $("lang").hidden=false;
 document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>{LANG=b.dataset.l;try{localStorage.setItem("tp_lang",LANG)}catch(e){}render()});
 render();
