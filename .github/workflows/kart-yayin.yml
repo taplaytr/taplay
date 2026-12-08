@@ -1,0 +1,38 @@
+name: Kart yayini
+# Panelde degisen kartlari 10 dakikada bir sifreli dosya olarak yayinlar.
+# Gunde bir kez tum kartlari bastan esitler (silinen kartlar dahil).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: kart-yayin
+  cancel-in-progress: false
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Firebase kutuphanesi
+        working-directory: tools
+        run: npm install --no-save --no-audit --no-fund --no-package-lock firebase-admin@12
+      - name: Kartlari esitle
+        run: node tools/kart-yayin.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          KART_TEST: ${{ secrets.KART_TEST }}
+      - name: Degisiklikleri kaydet
+        run: |
+          git config user.name "taplay-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add kart
+          if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
+          git commit -q -m "Kartlar guncellendi"
+          git pull -q --rebase
+          git push -q
