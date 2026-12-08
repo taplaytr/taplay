@@ -1,0 +1,1 @@
+Kart yayın betiği
