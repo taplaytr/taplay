@@ -9,7 +9,7 @@ const MAXOY = 12;
 
 const qp = k => new URLSearchParams(location.search).get(k) || "";
 const KOD = qp("c").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 40);
-const V = { kod: KOD, ad: "", logo: "", masaNo: "", menu: "", kapali: [], ac: "", kapa: "", lat: null, lng: null, hazir: false, yok: false, hata: false, konumOk: false };
+const V = { kod: KOD, ad: "", logo: "", masaNo: "", menu: "", kapali: [], ac: "", kapa: "", lat: null, lng: null, konumYok: false, hazir: false, yok: false, hata: false, konumOk: false };
 let FB = null;                               // fb.js (yalniz kart kodu varsa yuklenir)
 const ss = { get(k) { try { return JSON.parse(sessionStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const MKEY = "tg_m_" + (KOD || "yerel");
@@ -409,19 +409,20 @@ async function mekanYukle() {
     const hm = x => /^([01]\d|2[0-3]):[0-5]\d$/.test(String(x || "")) ? String(x) : "";
     V.ac = hm(d.saatAc); V.kapa = hm(d.saatKapa);
     V.lat = typeof d.lat === "number" ? d.lat : null; V.lng = typeof d.lng === "number" ? d.lng : null;
+    V.konumYok = d.konum === "kapali"; // isletme istediyse panelden konum kontrolu kapatilir
     let lg = d.logo;
     if (typeof lg === "string" && lg[0] === "@") lg = await Promise.race([FB.logoAl((lg.slice(1) || V.kod) + "_logo"), new Promise(r => setTimeout(() => r(""), 3000))]);
     V.logo = (typeof lg === "string" && /^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(lg)) ? lg : "";
   } catch (e) { V.hata = true; /* kart okunamazsa kapilar denetlenemez: oyun acilmaz */ }
 }
 function basla2() {
-  // Oyunlar yalniz mekanda oynanir: kart kodu, acik saat ve mekanin 1 km cevresinde olmak zorunlu.
+  // Oyunlar yalniz mekanda oynanir: kart kodu, acik saat ve (panelde kapatilmadiysa) mekanin 1 km cevresinde olmak zorunlu.
   if (!V.kod) { tamSayfa("TapGame mekânda oynanır", "Oyunları açmak için mekândaki masa kartına telefonunu dokundur ya da üzerindeki QR kodu okut."); return; }
   if (V.hata) { const b = btn("Tekrar dene", "", () => location.reload()); tamSayfa("Bağlantı kurulamadı", "İnternet bağlantını kontrol edip tekrar dene.", b); return; }
   if (V.yok) { tamSayfa("Bu masa kartı şu an kullanımda değil", "Lütfen mekân çalışanlarına haber ver."); return; }
   if (!acikMi()) { kapaliEkran(); return; }
-  if (V.lat == null || V.lng == null) { tamSayfa("Oyunlar henüz açılmadı", "Bu mekânın oyun ayarları tamamlanmamış. Lütfen mekân çalışanlarına haber ver."); return; }
-  if (!V.konumOk) { konumKapisi(""); return; }
+  if (!V.konumYok && (V.lat == null || V.lng == null)) { tamSayfa("Oyunlar henüz açılmadı", "Bu mekânın oyun ayarları tamamlanmamış. Lütfen mekân çalışanlarına haber ver."); return; }
+  if (!V.konumYok && !V.konumOk) { konumKapisi(""); return; }
   ciz();
   const k = qp("k").replace(/\D/g, "").slice(0, 6);
   if (k && !M && V.kod && FB) katilPenceresi(k);
