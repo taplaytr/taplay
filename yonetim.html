@@ -286,6 +286,83 @@ html[data-th=dark] input[type=file]{color:var(--mu)}
 .uzm{margin-top:12px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600}.uzm.yl{background:#e9f8ee;color:#1d7a3a}.uzm.sr{background:#fff6dd;color:#8a5a00}.uzm.kr{background:var(--rds);color:var(--rd)}
 html[data-th=dark] .uzm.yl{background:#14261a;color:#6fdc8c}html[data-th=dark] .uzm.sr{background:#2b230e;color:#f5c451}html[data-th=dark] .uzm.kr{background:#2e1513}
 .uzf.as{background:var(--rd)}.uzm.as{background:var(--rd);color:#fff}
+/* QR menü (panel) */
+#mn .mqgrid{display:grid;gap:10px}
+#mn .mqcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:14px 16px;color:var(--tx);cursor:pointer}
+#mn .mqcard:hover{border-color:var(--ln2)}
+.mqsw{display:flex;width:54px;height:30px;border-radius:9px;overflow:hidden;flex:none;border:1px solid var(--ln)}
+.mqsw i{flex:1}
+#mn .mqct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#mn .mqct b{font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mn .mqct small{color:var(--mu);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mn .mqwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:12px;padding-bottom:90px}
+#mn .mqpv{display:none}
+@media(min-width:1180px){#mn .mqwrap{grid-template-columns:minmax(0,1fr) 380px;align-items:start}#mn .mqpv{display:block;position:sticky;top:16px}#mn .mqfab{display:none}}
+.mqphone{width:372px;height:740px;border-radius:46px;padding:12px;background:#000;border:1px solid #2a2f37;box-shadow:0 24px 60px rgba(0,0,0,.28);margin:0 auto}
+.mqphone .mqscr{width:100%;height:100%;border-radius:36px;overflow-y:auto;position:relative;scrollbar-width:none;background:#111}
+.mqphone .mqscr::-webkit-scrollbar{display:none}
+#mn .mqtabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);overflow-x:auto}
+#mn .mqtabs button{border:0;background:none;padding:10px 14px;font-weight:650;font-size:15px;color:var(--mu);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
+#mn .mqtabs button[aria-selected=true]{color:var(--tx);border-color:var(--acd)}
+.mqpane{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-top:14px}
+.mqin{width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:11px 12px;border:1px solid var(--ln2);border-radius:12px;background:var(--bg);color:var(--tx);margin:0}
+textarea.mqin{min-height:72px;resize:vertical}
+.mqlbl{display:block;margin:14px 0 6px;font-weight:650;font-size:13.5px;color:var(--tx)}
+.mqurl{display:flex;align-items:center;border:1px solid var(--ln2);border-radius:12px;background:var(--bg);overflow:hidden}
+.mqurl span{padding:11px 0 11px 12px;color:var(--mu);font-size:15px;white-space:nowrap}
+.mqurl input{flex:1;min-width:0;border:0!important;background:none!important;outline:none;padding:11px 12px 11px 0!important;font:inherit;font-size:15px;color:var(--tx);margin:0!important;box-shadow:none!important}
+.mqerr{color:var(--rd);font-size:13.5px;margin-top:10px;min-height:1px}
+.mqbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.mqcat{border:1px solid var(--ln);border-radius:16px;margin-top:12px;overflow:hidden;background:var(--pn)}
+.mqch{display:flex;align-items:center;gap:8px;padding:11px 12px 11px 14px;border-bottom:1px solid var(--ln)}
+.mqch b{flex:1;min-width:0;font-size:15.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mqch b small{color:var(--mu2);font-weight:500;margin-left:6px;font-size:12.5px}
+.mqib{width:34px;height:34px;border-radius:10px;border:1px solid var(--ln2);background:var(--bg);display:grid;place-items:center;font-size:15px;color:var(--mu);flex:none;cursor:pointer;padding:0}
+.mqib:disabled{opacity:.35;cursor:default}
+.mqpi{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--ln)}
+.mqpi img,.mqpi .np{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:var(--hv)}
+.mqpi .t{flex:1;min-width:0}
+.mqpi .t b{display:block;font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mqpi .t small{color:var(--mu);font-size:12.5px;font-variant-numeric:tabular-nums;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mqpi.yk .t b{color:var(--mu2);text-decoration:line-through}
+.mqsw2{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;color:var(--mu);flex:none;cursor:pointer;user-select:none;margin:0}
+.mqsw2 input[type=checkbox]{appearance:none;-webkit-appearance:none;width:38px;height:22px;vertical-align:middle;border-radius:99px;background:var(--ln2);position:relative;margin:0;transition:background .2s;cursor:pointer;flex:none;border:0;padding:0}
+.mqsw2 input[type=checkbox]::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:99px;background:#fff;transition:transform .2s}
+.mqsw2 input[type=checkbox]:checked{background:var(--rd)}
+.mqsw2 input[type=checkbox]:checked::after{transform:translateX(16px)}
+.mqsw2.on input[type=checkbox]:checked{background:#5E8C00}
+.mqadd{padding:10px 12px}
+.mqgb{width:100%;border:1px dashed var(--ln2);background:none;color:var(--tx);border-radius:12px;padding:10px;font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.mqed{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.5);display:flex;justify-content:flex-end}
+.mqep{width:min(520px,100%);height:100%;overflow:auto;background:var(--pn);color:var(--tx);border-left:1px solid var(--ln);padding:20px 20px 120px;box-sizing:border-box}
+.mqphu{display:flex;align-items:center;gap:12px}
+.mqphu img,.mqphu .np{width:84px;height:84px;border-radius:14px;object-fit:cover;background:var(--hv);flex:none}
+.mqopr{display:grid;grid-template-columns:1fr 110px 34px;gap:8px;margin-top:8px;align-items:center}
+.mqdet{margin-top:14px;border:1px solid var(--ln);border-radius:14px;padding:0 14px}
+.mqdet summary{cursor:pointer;padding:11px 0;font-weight:650;font-size:14.5px}
+.mqchips{display:flex;gap:6px;flex-wrap:wrap}
+.mqchips button{border:1px solid var(--ln2);background:var(--bg);border-radius:99px;padding:6px 12px;font:inherit;font-size:13.5px;font-weight:600;color:var(--mu);cursor:pointer}
+.mqchips button[aria-pressed=true]{border-color:#5E8C00;color:var(--tx);background:var(--acs)}
+.mqpre{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.mqpre button{display:flex;flex-direction:column;align-items:stretch;min-width:0;border:1px solid var(--ln2);background:var(--bg);border-radius:14px;padding:10px;text-align:left;font:inherit;font-size:13.5px;font-weight:650;color:var(--tx);cursor:pointer}
+.mqpre button .mqsw{width:100%;height:24px;margin-bottom:7px}
+.mqpre button[aria-pressed=true]{border-color:#5E8C00;box-shadow:0 0 0 3px var(--acs)}
+.mqcl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mqcl label{display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--ln2);border-radius:12px;padding:8px 10px;font-size:13px;font-weight:600;margin:0;color:var(--tx)}
+.mqcl input[type=color]{width:30px;height:30px;border:0;padding:0;background:none;border-radius:8px;flex:none;cursor:pointer}
+.mqcl label span{display:block;line-height:1.25}
+.mqcl label small{display:block;color:var(--mu2);font-weight:500;font-size:11.5px;font-variant-numeric:tabular-nums}
+.mqok{margin-top:10px;font-size:13.5px;display:flex;align-items:center;gap:8px}
+.mqok i{width:9px;height:9px;border-radius:99px;background:#3DAA5C;flex:none}
+.mqok.zy i{background:#E9A229}.mqok.kt i{background:var(--rd)}
+.mqup{display:grid;gap:10px}
+.mqupi{display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--ln2);border-radius:14px;padding:10px;flex-wrap:wrap}
+.mqupi img,.mqupi .np{width:48px;height:48px;border-radius:10px;object-fit:cover;flex:none;background:var(--hv)}
+.mqfab{position:fixed;right:16px;bottom:20px;z-index:150;border:0;border-radius:99px;padding:13px 20px;font:inherit;font-weight:750;background:#C8FF3D;color:#0C0E11;box-shadow:0 10px 30px rgba(0,0,0,.3);cursor:pointer}
+.mqfull{position:fixed;inset:0;z-index:250;background:#000;display:flex;flex-direction:column}
+.mqfull .mqfh{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--pn);color:var(--tx);border-bottom:1px solid var(--ln)}
+.mqfull .mqscr{flex:1;overflow-y:auto;position:relative}
+@media(max-width:600px){.mqcl{grid-template-columns:1fr}.mqopr{grid-template-columns:1fr 92px 34px}.mqpi .mqsw2 span{display:none}}
 </style>
 <script>try{if(localStorage.getItem("tp_th")==="dark")document.documentElement.setAttribute("data-th","dark")}catch(e){}</script>
 <style>
@@ -462,6 +539,8 @@ details.kxfix .row .kxb{width:auto;flex:none}
 <button class="ni" data-v="odul" id="n_od" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>Ödül kodu onayla</button>
 <div class="sbs" id="n_sdh" hidden>Sadakat</div>
 <button class="ni" data-v="sd" id="n_sd" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="16" cy="12" r="1.6"/></svg>Sadakat Kartları</button>
+<div class="sbs" id="n_mnh" hidden>QR Menü</div>
+<button class="ni" data-v="mn" id="n_mn" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-3 5-3 8h3"/></svg>Menüler</button>
 <div class="sbs" id="n_kvh">Dijital Kartvizit</div>
 <button class="ni" data-v="kv" id="n_kv" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><circle cx="8.5" cy="11" r="2.2"/><path d="M5.5 16a3.2 3.2 0 0 1 6 0M14 10h4.5M14 13.5h3"/></svg>Kartvizitler<span class="cnt" id="c_kv"></span></button>
 <div class="sbs" id="n_adm">Yönetim</div>
@@ -485,6 +564,7 @@ details.kxfix .row .kxb{width:auto;flex:none}
 <div id="rp" hidden></div>
 <div id="hm" hidden></div>
 <div id="sd" hidden></div>
+<div id="mn" hidden></div>
 </div>
 </section>
 <div id="ed" hidden></div><div id="edbd"></div>
@@ -565,7 +645,7 @@ msg("");TM.show();$("login").hidden=true;$("app").hidden=false;document.body.cla
 if(ROLE==="kasiyer"){sdKasiyerBoot(u);return}
 document.body.classList.remove("rk");
 $("nw").hidden=!canEdit();$("n_mg").hidden=!canEdit();$("n_od").hidden=!(canEdit()||isOwner());$("tg").hidden=true;$("kv").hidden=true;$("rp").hidden=true;$("n_tk").hidden=!canEdit();if(canEdit())teklifCount();$("n_adm").hidden=ROLE!=="yonetici";{const em=(u.email||"").toLowerCase();$("u_em2").textContent=em;$("u_rl2").textContent=ROLES[ROLE]||ROLE;if(isRoot())$("u_rl2").textContent="Sistem yöneticisi";$("u_av").textContent=(em[0]||"?").toUpperCase()}setNav("kartlar");$("bk").hidden=ROLE!=="yonetici";$("us").hidden=ROLE!=="yonetici";$("ib").hidden=ROLE!=="yonetici";
-$("usr").hidden=true;$("q").hidden=false;HMLOAD=new Promise(r=>{HMRES=r});load();sdNavCheck();goView("ana")});
+$("usr").hidden=true;$("q").hidden=false;HMLOAD=new Promise(r=>{HMRES=r});load();sdNavCheck();mnNavCheck();goView("ana")});
 const ROLES={sahip:"İşletme sahibi",kasiyer:"Kasiyer"};
 const ROLE_ACK={sahip:"Yalnız senin verdiğin kartları, firmaları, mekânları, kartvizitleri ve sadakat programlarını görür. İstatistik ve Excel raporu alır, linki ve QR’ı kopyalar, IBAN bilgisini görür. Hiçbir bilgiyi, temayı, logoyu, linki ya da PDF’i değiştiremez. Oyun verdiysen ödül kodu onaylar; sadakat verdiysen damga/ödül verir ve düzeltme yapar. Kullanıcılar ekranını göremez.",kasiyer:"Yalnız seçtiğin sadakat programının kasa (damga) ekranını görür. Başka hiçbir kartı, raporu ya da ayarı göremez."};
 const ROLE_ESKI={yonetici:"Eski: Yönetici",editor:"Eski: Editör",izleyici:"Eski: İzleyici"};
@@ -597,6 +677,7 @@ function shHedefler(){const H=[];
  const M=new Map();GAME.forEach(c=>{const k=String(c.mekan||c.id);if(!M.has(k))M.set(k,{ad:String(c.mekanAd||c.isletme||k),items:[]});M.get(k).items.push(c)});
  [...M.entries()].forEach(([k,v])=>H.push({tip:"c",k:"m:"+k,ad:v.ad,alt:"Oyun mekânı · "+v.items.length+" masa",cards:v.items}));
  KVC.forEach(c=>H.push({tip:"c",k:"c:"+c.id,ad:kartAd(c),alt:"Dijital kartvizit · "+c.id,cards:[c]}));
+ MNL.forEach(m=>H.push({tip:"q",k:"q:"+m.id,ad:String(m.ad||"Menü")+" (QR menü)",alt:"QR menü · taplay.com.tr/menu/"+String(m.adres||""),m}));
  SDP.forEach(p=>H.push({tip:"s",k:"s:"+p.id,ad:String(p.ad||p.id),alt:"Sadakat programı · "+sdN(p.hedef)+" damgada "+String(p.odul||""),p}));
  return H}
 // Kisinin su anki kapsami (anahtar kumesi). Listede olmayan eski kayitlar H'ye "eski kayit" olarak eklenir ki kaldirilabilsin.
@@ -605,6 +686,7 @@ async function usKapsam(em,H){const S=new Set(),h=await ownerHashOf(em),has=k=>H
  GAME.forEach(c=>{if(cardOwnK(c.id).includes(em))S.add("m:"+String(c.mekan||c.id))});
  ALL.concat(KVC).forEach(c=>{if(cardOwnK(c.id).includes(em)){S.add("c:"+c.id);if(!has("c:"+c.id))H.push({tip:"c",k:"c:"+c.id,ad:kartAd(c),alt:"Karta özel (firma içinde) · "+c.id,cards:[c]})}});
  SDP.forEach(p=>{if(Array.isArray(p.sh)&&p.sh.includes(h))S.add("s:"+p.id)});
+ MNL.forEach(m=>{if(Array.isArray(m.sh)&&m.sh.includes(h))S.add("q:"+m.id)});
  return S}
 async function sdKListe(pid,em,ekle){const ss=await getDoc(doc(db,"sdsahip",pid)),d=ss.exists()?ss.data():{};
  const k=(Array.isArray(d.k)?d.k:[]).filter(m=>m!==em);if(ekle)k.push(em);await setDoc(doc(db,"sdsahip",pid),{e:Array.isArray(d.e)?d.e:[],k})}
@@ -614,6 +696,11 @@ async function usKapsamKaydet(em,H,eski,yeni){const h=await ownerHashOf(em);let 
  for(const x of is){const b=yeni.has(x.k);n++;msg("Kaydediliyor "+n+"/"+is.length+"...");
   if(x.tip==="f"){const k=x.k.slice(2),cur=FIRMS.get(k)||(x.g?grpOwners(k):[]);const list=b?[...new Set(cur.concat(em))]:cur.filter(m=>m!==em);
    if(x.g)await firmOwnersSave(x.g,list);else{await setDoc(doc(db,"firma",fdocId(k)),{ad:k,e:list});FIRMS.set(k,list)}}
+  else if(x.tip==="q"){const m=x.m,sh=(Array.isArray(m.sh)?m.sh:[]).filter(v=>v!==h);if(b)sh.push(h);
+   if(sh.length>20)throw new Error(String(m.ad)+" menüsünde en fazla 20 sahip olabilir.");
+   await updateDoc(doc(db,"menu",m.id),{sh,guncel:serverTimestamp()});m.sh=sh;
+   const ms=await getDoc(doc(db,"menusahip",m.id)),md=ms.exists()?ms.data():{};const e=(Array.isArray(md.e)?md.e:[]).filter(z=>z!==em);if(b)e.push(em);
+   await setDoc(doc(db,"menusahip",m.id),{e})}
   else if(x.tip==="s"){const p=x.p,sh=(Array.isArray(p.sh)?p.sh:[]).filter(v=>v!==h);if(b)sh.push(h);
    if(sh.length>20)throw new Error(String(p.ad)+" programında en fazla 20 sahip olabilir.");
    await updateDoc(doc(db,"sadakat",p.id),{sh,t:serverTimestamp()});p.sh=sh;
@@ -640,7 +727,7 @@ function usSonuc(em,rol,ozet,davet){const box=usBox();
 
 // ---- Sihirbaz. pre: {em, rol, mod:"yeni"|"duzenle"|"donustur"}
 async function yeniKullanici(pre){if(!isRoot())return;pre=pre||{};
- try{await sdLoadProgs()}catch(e){}
+ try{await sdLoadProgs()}catch(e){}try{await mnLoad()}catch(e){}
  const W={mod:pre.mod||"yeni",em:pre.em||"",rol:pre.rol||"",eskiRol:"",eskiSp:"",sp:"",hesap:false,H:shHedefler(),ESKI:new Set(),SEL:new Set(),onay:false};
  const ADIM=["E-posta","Rol","Kapsam","Özet ve onay"];
  const baslik=(i,box)=>{box.appendChild(mkEl("div","color:var(--mu);font-size:12.5px;font-weight:700;letter-spacing:.02em;margin-bottom:2px",(W.mod==="yeni"?"Yeni kullanıcı":W.mod==="duzenle"?"Kapsamı düzenle":"İşletme sahibine çevir")+" · Adım "+i+"/4"));
@@ -730,7 +817,7 @@ async function yeniKullanici(pre){if(!isRoot())return;pre=pre||{};
 
 // Erisimi tamamen kaldir: tum kapsamlardan cikar, users kaydini sil. Firebase hesabi durur ama panele giremez.
 async function usKaldir(u){if(!isRoot())return;const em=String(u.id).toLowerCase();if(em===meEm()||ROOT_EMAILS.includes(em)){msg("Sistem yöneticisi kaldırılamaz");return}
- try{await sdLoadProgs()}catch(e){}
+ try{await sdLoadProgs()}catch(e){}try{await mnLoad()}catch(e){}
  const H=shHedefler(),S=await usKapsam(em,H);
  if(!confirm(em+" panele girişten çıkarılacak"+(S.size?" ve "+S.size+" firma/kart/programdan kaldırılacak":"")+". Devam edilsin mi?"))return;
  try{if(S.size)await usKapsamKaydet(em,H,S,new Set());
@@ -743,7 +830,7 @@ async function usersView(){if(!isRoot())return;const box=usBox();box.style.maxWi
  top.appendChild(usBtn("＋ Yeni kullanıcı","b",()=>yeniKullanici()));box.appendChild(top);
  box.appendChild(mkEl("div","color:var(--mu);font-size:13px;line-height:1.5;margin-bottom:12px","Sistem yöneticisi yalnız sensin. Ekleyebileceğin roller: İşletme sahibi (yalnız verdiğin kartları görür, hiçbir şeyi değiştiremez) ve Kasiyer (yalnız bir programın kasa ekranı)."));
  const lst=mkEl("div",null,"Yükleniyor…");box.appendChild(lst);
- let U=[];try{try{await sdLoadProgs()}catch(e){}const s=await getDocs(collection(db,"users"));U=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id))}
+ let U=[];try{try{await sdLoadProgs()}catch(e){}try{await mnLoad()}catch(e){}const s=await getDocs(collection(db,"users"));U=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id.localeCompare(b.id))}
  catch(x){lst.textContent="Liste okunamadı: "+(x.code||x.message);return}
  lst.textContent="";const H=shHedefler(),ad=new Map(H.map(h=>[h.k,h.ad]));
  const me=meEm(),eski=U.filter(u=>!ROOT_EMAILS.includes(String(u.id).toLowerCase())&&u.role!=="sahip"&&u.role!=="kasiyer");
@@ -967,9 +1054,9 @@ const list=ALL.filter(c=>c.iban&&/^TR\d{24}$/.test(String(c.iban).replace(/\s/g,
 try{for(const c of list){await regIban(String(c.iban).replace(/\s/g,"").toUpperCase(),c.ad);n++;msg("IBAN eşitleniyor "+n+"/"+list.length+"...")}tst(n+" IBAN doğrulama listesine eklendi ✓",true);msg("")}catch(x){msg("Eşitlenemedi: "+(x.code||x.message))}}
 $("thm").onclick=thToggle;thApply((()=>{try{return localStorage.getItem("tp_th")}catch(e){return null}})()||"light");$("lgm").onclick=logoMigrate;$("shm").onclick=shMigrate;$("bk").onclick=async()=>{const b=new Blob([JSON.stringify(await backupData(),null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="taplay-yedek-"+new Date().toISOString().slice(0,10)+".json";a.click()};
 const TM={show(){},hide(){}};const TM_OLD=(function(){const b=$("tm");const set=on=>{document.body.classList.toggle("pl",on);b.textContent=on?"🌙":"☀️";try{localStorage.setItem("pt",on?"l":"d")}catch(e){}};b.onclick=()=>set(!document.body.classList.contains("pl"));return{show(){let on=false;try{on=localStorage.getItem("pt")==="l"}catch(e){}set(on);b.hidden=false},hide(){document.body.classList.remove("pl");b.hidden=true}}})();
-const VIEWS={sd:["Sadakat Kartları","Damga kartı: müşteri kodunu yaz, damga ve ödül ver."],ana:["Ana sayfa","Okutmaların özeti: tarih seç, grafikleri incele, istersen Excel indir."],rapor:["Raporlar","Kart başına aylık okutma raporunu Excel olarak indir."],kv:["Dijital kartvizitler","Kişiye özel dijital kartvizitler: bilgiler, fotoğraf, tema, link ve QR."],tg:["Oyun mekânları","TapGame masa kartları: mekân ayarları, masalar, QR ve okutmalar."],odul:["Ödül kodu onayla","Müşterinin gösterdiği TapGame ödül kodunu gir ve onayla."],teklif:["Teklifler","Ana sayfadaki kurumsal teklif formundan gelen talepler."],kartlar:["Kartlar","Tüm işletme kartların, firmalar ve okutma sayıları."],birlestir:["Firma oluştur / birleştir","Kartları ya da firmaları işaretle, tek firma altında topla."],qr:["QR indir","QR kodlarını indirmek istediğin kartları ya da firmaları işaretle."],us:["Kullanıcılar","Panele kimlerin hangi yetkiyle girebileceğini yönet."]};
+const VIEWS={mn:["QR Menüler","Menüleri hazırla, renkleri ayarla, karta bağla ve QR kodunu indir."],sd:["Sadakat Kartları","Damga kartı: müşteri kodunu yaz, damga ve ödül ver."],ana:["Ana sayfa","Okutmaların özeti: tarih seç, grafikleri incele, istersen Excel indir."],rapor:["Raporlar","Kart başına aylık okutma raporunu Excel olarak indir."],kv:["Dijital kartvizitler","Kişiye özel dijital kartvizitler: bilgiler, fotoğraf, tema, link ve QR."],tg:["Oyun mekânları","TapGame masa kartları: mekân ayarları, masalar, QR ve okutmalar."],odul:["Ödül kodu onayla","Müşterinin gösterdiği TapGame ödül kodunu gir ve onayla."],teklif:["Teklifler","Ana sayfadaki kurumsal teklif formundan gelen talepler."],kartlar:["Kartlar","Tüm işletme kartların, firmalar ve okutma sayıları."],birlestir:["Firma oluştur / birleştir","Kartları ya da firmaları işaretle, tek firma altında topla."],qr:["QR indir","QR kodlarını indirmek istediğin kartları ya da firmaları işaretle."],us:["Kullanıcılar","Panele kimlerin hangi yetkiyle girebileceğini yönet."]};
 function setNav(v){document.querySelectorAll(".ni[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));let t=VIEWS[v]||VIEWS.kartlar;if(isOwner()&&v==="kartlar")t=["Kartlarım","Kartının bilgilerini güncelle, okutma istatistiklerini gör."];$("ttl").textContent=t[0];$("ttl2").textContent=t[1];$("crumb").textContent=t[0];$("app").classList.remove("nav")}
-function goView(v){if(v==="ana"){hmView();return}$("hm").hidden=true;$("sd").hidden=true;if(v==="sd"){sdView();return}if(v==="rapor"){rpView();return}$("rp").hidden=true;if(v==="kv"){kvView();return}$("kv").hidden=true;if(v==="tg"){TGV.mode="list";tgView();return}if(v==="odul"){odulView();return}$("tg").hidden=true;$("nw").hidden=!canEdit();if(v==="us"){usersView();return}if(v==="teklif"){teklifView();return}$("usr").hidden=true;$("ls").hidden=false;$("stats").hidden=false;$("ed").hidden=true;VIEW=null;SEL.clear();MGNAME="";
+function goView(v){$("mn").hidden=true;if(v==="mn"){mnView();return}if(v==="ana"){hmView();return}$("hm").hidden=true;$("sd").hidden=true;if(v==="sd"){sdView();return}if(v==="rapor"){rpView();return}$("rp").hidden=true;if(v==="kv"){kvView();return}$("kv").hidden=true;if(v==="tg"){TGV.mode="list";tgView();return}if(v==="odul"){odulView();return}$("tg").hidden=true;$("nw").hidden=!canEdit();if(v==="us"){usersView();return}if(v==="teklif"){teklifView();return}$("usr").hidden=true;$("ls").hidden=false;$("stats").hidden=false;$("ed").hidden=true;VIEW=null;SEL.clear();MGNAME="";
 if(v==="birlestir"){MERGE=true;MGMODE="merge"}else if(v==="qr"){MERGE=true;MGMODE="qr"}else{MERGE=false}setNav(v);draw()}
 document.querySelectorAll(".ni[data-v]").forEach(b=>{if(b.id!=="us")b.addEventListener("click",()=>goView(b.dataset.v))});
 $("us").onclick=()=>goView("us");
@@ -1841,6 +1928,259 @@ function sdTel(v){let d=String(v||"").replace(/\D/g,"");if(d.length===12&&d.star
 function sdTelFmt(t){return t.length===11?t.slice(0,4)+" "+t.slice(4,7)+" "+t.slice(7,9)+" "+t.slice(9):t}
 function sdGunNo(){const s=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(new Date());return +s.replace(/-/g,"")}
 function sdN(v){v=Number(v);return Number.isFinite(v)?Math.max(0,Math.floor(v)):0}
+// ================== QR MENÜ ==================
+// Menü kaydı Firestore "menu/{kimlik}" belgesinde; fotoğraflar "menufoto/{kimlik}_{foto}" belgelerinde.
+// Müşteri menüyü Firebase'den okumaz: GitHub görevi 10 dakikada bir menu/<adres>/ klasörüne yayınlar.
+// Sistem yöneticisi her şeyi yönetir; işletme sahibi yalnız kendi menüsünün ürünlerini değiştirir. Tüm yazılar textContent ile basılır.
+let MNL=[],MNC=null,MNLIB=null;
+const MN_SITE="https://taplay.com.tr/menu/";
+const MN_ADRES=/^[a-z0-9](?:[a-z0-9-]{0,38}[a-z0-9])?$/;
+const MN_IMG=/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const MN_PRESET=[{ad:"Gece",bg:"#15130F",ac:"#F2B53A",tx:"#F6EFE3"},{ad:"Fıstık",bg:"#F3F5EC",ac:"#3F7D2C",tx:"#1C2418"},{ad:"Bordo",bg:"#2A0F14",ac:"#E7B977",tx:"#FBEDE4"},{ad:"Deniz",bg:"#F5F8FB",ac:"#0E5AA7",tx:"#0F1E2E"}];
+const mnUrl=a=>MN_SITE+a+"/";
+const mnRand=n=>{const a="abcdefghijkmnpqrstuvwxyz23456789";const x=new Uint32Array(n);crypto.getRandomValues(x);let s="";for(const v of x)s+=a[v%a.length];return s};
+function mnLib(){if(MNLIB)return MNLIB;MNLIB=new Promise((res,rej)=>{if(!document.querySelector('link[data-mn]')){const l=document.createElement("link");l.rel="stylesheet";l.href="menu/menu.css";l.dataset.mn="1";document.head.appendChild(l)}
+ if(window.TPMenu){res();return}const s=document.createElement("script");s.src="menu/menu.js";s.onload=()=>res();s.onerror=()=>{MNLIB=null;rej(new Error("Menü dosyaları yüklenemedi"))};document.head.appendChild(s)});return MNLIB}
+async function mnLoad(){let s;if(isRoot())s=await getDocs(collection(db,"menu"));
+ else if(isOwner())s=await getDocs(query(collection(db,"menu"),where("sh","array-contains",await ownerHashOf(meEm()))));
+ else{MNL=[];return MNL}
+ MNL=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(a.ad).localeCompare(String(b.ad),"tr"));return MNL}
+async function mnNavCheck(){const g=v=>{$("n_mn").hidden=!v;$("n_mnh").hidden=!v};g(isRoot());if(isOwner()){try{await mnLoad();g(MNL.length>0)}catch(e){}}}
+function mnShow(){["ls","usr","stats","tg","kv","rp","hm","sd"].forEach(i=>{const e=$(i);if(e)e.hidden=true});$("ed").hidden=true;$("nw").hidden=true;$("mn").hidden=false;msg("")}
+function mnBox(){const v=$("mn");v.textContent="";try{window.scrollTo(0,0)}catch(e){}return v}
+function mnB(t,cls,fn){const b=mkEl("button",null,t);b.type="button";b.className=cls||"b";b.onclick=fn;return b}
+function mnSlug(t){return String(t||"").toLocaleLowerCase("tr").replace(/ı/g,"i").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ö/g,"o").replace(/ç/g,"c").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,40).replace(/-+$/,"")}
+function mnTitle(t,s){$("ttl").textContent=t;$("ttl2").textContent=s;$("crumb").textContent=t}
+
+async function mnView(){mnShow();setNav("mn");const v=mnBox();v.appendChild(mkEl("div","color:var(--mu);padding:24px 0","Yükleniyor…"));
+ try{await Promise.all([mnLoad(),mnLib()])}catch(x){v.textContent="";v.appendChild(mkEl("div","color:var(--rd);padding:16px 0","Menüler açılamadı: "+(x.code||x.message)));return}
+ if(isOwner()){mnTitle("Menüm","Ürünleri ve fiyatları güncelle; değişiklik en geç 10 dakikada menüde görünür.");if(MNL.length===1)return mnEdit(MNL[0].id)}
+ mnList()}
+function mnList(){const v=mnBox();MNC=null;
+ if(isRoot()){const top=mkEl("div","display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px");top.appendChild(mnB("＋ Yeni menü","b",mnYeni));v.appendChild(top)}
+ if(!MNL.length){v.appendChild(mkEl("div","color:var(--mu);padding:18px 0",isRoot()?"Henüz menü yok. “Yeni menü” ile ilk menüyü aç.":"Sana bağlı bir menü yok."));return}
+ const g=mkEl("div");g.className="mqgrid";
+ MNL.forEach(m=>{const c=mkEl("button");c.type="button";c.className="mqcard";c.onclick=()=>mnEdit(m.id);
+  const sw=mkEl("span");sw.className="mqsw";[m.renk&&m.renk.bg,m.renk&&m.renk.ac,m.renk&&m.renk.tx].forEach(x=>{const i=mkEl("i");if(/^#[0-9a-fA-F]{6}$/.test(x||""))i.style.background=x;sw.appendChild(i)});c.appendChild(sw);
+  const t=mkEl("span");t.className="mqct";t.appendChild(mkEl("b",null,String(m.ad||"Menü")));
+  const n=(Array.isArray(m.kat)?m.kat:[]).reduce((a,k)=>a+(Array.isArray(k.u)?k.u.length:0),0);
+  t.appendChild(mkEl("small",null,"taplay.com.tr/menu/"+String(m.adres||"")+" · "+n+" ürün"));
+  if(m.kart)t.appendChild(mkEl("small","color:var(--acd);font-weight:650","Karta bağlı: "+String(m.kart)));c.appendChild(t);c.appendChild(mkEl("span","color:var(--mu2);font-size:20px","›"));g.appendChild(c)});
+ v.appendChild(g)}
+
+function mnYeni(){const v=mnBox();v.appendChild(mnB("← Menüler","b b2",mnList));
+ const c=mkEl("div");c.className="mqpane";c.style.maxWidth="560px";c.style.marginTop="14px";v.appendChild(c);
+ c.appendChild(mkEl("h2","margin:0 0 4px;font-size:19px","Yeni menü"));c.appendChild(mkEl("div","color:var(--mu);font-size:13.5px","Adı ve adresi yaz. Ürünleri, renkleri ve logoyu sonra eklersin."));
+ c.appendChild(mkEl("label","display:block;margin:14px 0 6px;font-weight:650;font-size:13.5px","İşletme adı"));const ad=mkEl("input");ad.type="text";ad.maxLength=80;ad.placeholder="Örn. Lemon Kahve & Mutfak";ad.className="mqin";c.appendChild(ad);
+ c.appendChild(mkEl("label","display:block;margin:14px 0 6px;font-weight:650;font-size:13.5px","Menü adresi"));const u=mkEl("div");u.className="mqurl";u.appendChild(mkEl("span",null,"taplay.com.tr/menu/"));const ai=mkEl("input");ai.type="text";ai.maxLength=40;ai.placeholder="lemon-kahve";ai.setAttribute("aria-label","Menü adresi");u.appendChild(ai);c.appendChild(u);
+ c.appendChild(mkEl("div","color:var(--mu2);font-size:12.5px;margin-top:6px","Yalnız küçük harf, rakam ve tire. Sonradan değiştirirsen eski link ve QR çalışmaz."));
+ let elle=false;ad.oninput=()=>{if(!elle)ai.value=mnSlug(ad.value)};ai.oninput=()=>{elle=true;const p=ai.selectionStart;ai.value=ai.value.toLocaleLowerCase("tr").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").slice(0,40);try{ai.setSelectionRange(p,p)}catch(e){}};
+ const er=mkEl("div");er.className="mqerr";c.appendChild(er);
+ const bar=mkEl("div");bar.className="mqbar";c.appendChild(bar);
+ bar.appendChild(mnB("Menüyü oluştur","b",async ev=>{er.textContent="";const n=ad.value.trim(),a=ai.value.replace(/^-+|-+$/g,"");
+  if(!n){er.textContent="İşletme adını yaz.";ad.focus();return}if(!MN_ADRES.test(a)){er.textContent="Adres en az 1, en fazla 40 karakter olmalı; yalnız küçük harf, rakam ve tire.";ai.focus();return}
+  if(MNL.some(m=>m.adres===a)){er.textContent="Bu adres başka bir menüde kullanılıyor.";ai.focus();return}
+  const b=ev.currentTarget;b.disabled=true;const id=mnRand(12);const p=MN_PRESET[0];
+  try{await setDoc(doc(db,"menu",id),{ad:n,alt:"",altEn:"",adres:a,renk:{bg:p.bg,ac:p.ac,tx:p.tx},logo:"",kapak:"",kat:[],sh:[],kart:"",kartEski:"",guncel:serverTimestamp()});
+   tst("Menü oluşturuldu ✓",true);await mnLoad();mnEdit(id)}catch(x){b.disabled=false;er.textContent="Kaydedilemedi: "+(x.code||x.message)}}));
+ bar.appendChild(mnB("Vazgeç","b b2",mnList));ad.focus()}
+
+// ---- düzenleme ----
+async function mnEdit(id){const m=MNL.find(x=>x.id===id);if(!m){mnList();return}
+ MNC={id,d:JSON.parse(JSON.stringify({ad:m.ad||"",alt:m.alt||"",altEn:m.altEn||"",adres:m.adres||"",renk:m.renk||MN_PRESET[0],logo:m.logo||"",kapak:m.kapak||"",kat:Array.isArray(m.kat)?m.kat:[],kart:m.kart||"",kartEski:m.kartEski||""})),F:new Map(),tab:"urun",lang:"tr"};
+ mnTitle(isOwner()?"Menüm":m.ad||"Menü",isOwner()?"Ürünleri ve fiyatları güncelle; değişiklik en geç 10 dakikada menüde görünür.":"Ürünleri, görünümü ve yayını buradan yönet.");
+ mnDraw();mnFotoYukle()}
+function mnFotoIds(){const d=MNC.d,s=new Set();if(d.logo)s.add(d.logo);if(d.kapak)s.add(d.kapak);d.kat.forEach(k=>(k.u||[]).forEach(u=>{if(u.foto)s.add(u.foto)}));return [...s]}
+async function mnFotoYukle(){const C=MNC;const ids=mnFotoIds().filter(f=>!C.F.has(f));let n=0;
+ await Promise.all(ids.map(async f=>{try{const s=await getDoc(doc(db,"menufoto",C.id+"_"+f));const u=s.exists()?s.data().u:"";if(typeof u==="string"&&MN_IMG.test(u)){C.F.set(f,u);n++}}catch(e){}}));
+ if(n&&MNC===C){mnPreview();if(C.tab==="urun")mnUrunListe()}}
+function mnDraw(){const v=mnBox();const C=MNC;
+ if(isRoot()||MNL.length>1)v.appendChild(mnB("← Menüler","b b2",()=>mnView()));
+ const w=mkEl("div");w.className="mqwrap";v.appendChild(w);
+ const L=mkEl("div");L.style.minWidth="0";w.appendChild(L);
+ const P=mkEl("div");P.className="mqpv";const ph=mkEl("div");ph.className="mqphone";const sc=mkEl("div");sc.className="mqscr";sc.id="mqpvw";ph.appendChild(sc);P.appendChild(ph);P.appendChild(mkEl("div","text-align:center;color:var(--mu);font-size:12.5px;margin-top:10px","Canlı önizleme · müşterinin telefonunda böyle görünür"));w.appendChild(P);
+ const tabs=mkEl("div");tabs.className="mqtabs";tabs.setAttribute("role","tablist");
+ const TT=isRoot()?[["urun","Ürünler"],["gor","Görünüm"],["yay","Yayın ve QR"]]:[["urun","Ürünler"]];
+ TT.forEach(([k,t])=>{const b=mkEl("button",null,t);b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",String(C.tab===k));b.onclick=()=>{C.tab=k;mnDraw()};tabs.appendChild(b)});L.appendChild(tabs);
+ if(isOwner())L.appendChild(mkEl("div","margin-top:12px;font-size:13px;color:var(--mu);background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 12px","Renkler, logo ve menü adresi TaPlay tarafından ayarlanır. Bir değişiklik istersen bize yaz."));
+ const body=mkEl("div");body.id="mqbody";L.appendChild(body);
+ if(C.tab==="gor")mnGorunum(body);else if(C.tab==="yay")mnYayin(body);else mnUrunListe();
+ const fab=mnB("Önizle","mqfab",mnFull);v.appendChild(fab);
+ mnPreview()}
+function mnPreviewData(){const d=MNC.d;return {ad:d.ad,alt:d.alt,altEn:d.altEn,renk:d.renk,logo:d.logo,kapak:d.kapak,kat:d.kat}}
+function mnPreview(){const w=$("mqpvw");if(!w||!window.TPMenu||!MNC)return;const C=MNC;window.TPMenu.render(w,mnPreviewData(),{inPhone:true,scroller:w,lang:C.lang,src:r=>C.F.get(r)||"",onLang:k=>{C.lang=k}});
+ const f=document.querySelector(".mqfull .mqscr");if(f)window.TPMenu.render(f,mnPreviewData(),{inPhone:true,scroller:f,lang:C.lang,src:r=>C.F.get(r)||"",onLang:k=>{C.lang=k}})}
+function mnFull(){const f=mkEl("div");f.className="mqfull";const h=mkEl("div");h.className="mqfh";h.appendChild(mkEl("b",null,"Önizleme"));h.appendChild(mnB("Kapat","b b2",()=>{f.remove();document.body.style.overflow=""}));f.appendChild(h);const s=mkEl("div");s.className="mqscr";f.appendChild(s);document.body.appendChild(f);document.body.style.overflow="hidden";mnPreview()}
+// kaydet: yalnız ürünler (sahip de yapabilir)
+async function mnKatKaydet(ok){const C=MNC;try{await updateDoc(doc(db,"menu",C.id),{kat:C.d.kat,guncel:serverTimestamp()});const m=MNL.find(x=>x.id===C.id);if(m)m.kat=JSON.parse(JSON.stringify(C.d.kat));tst(ok||"Kaydedildi · 10 dakika içinde menüde ✓",true);return true}
+ catch(x){msg("Kaydedilemedi: "+(x.code||x.message));try{const s=await getDoc(doc(db,"menu",C.id));if(s.exists()&&MNC===C){C.d.kat=Array.isArray(s.data().kat)?s.data().kat:[];mnUrunListe();mnPreview()}}catch(e){}return false}}
+async function mnFotoSil(ids){for(const f of ids){if(!f)continue;try{await deleteDoc(doc(db,"menufoto",MNC.id+"_"+f))}catch(e){}MNC.F.delete(f)}}
+function mnFiyatYazi(u){return Array.isArray(u.sec)&&u.sec.length?u.sec.map(s=>String(s.a)+" "+fmtTL(s.f)).join(" · "):fmtTL(u.f)}
+function fmtTL(n){return typeof n==="number"&&isFinite(n)?new Intl.NumberFormat("tr-TR",{maximumFractionDigits:2}).format(n)+" ₺":"—"}
+function mnUrunListe(){const body=$("mqbody");if(!body||MNC.tab!=="urun")return;body.textContent="";const C=MNC,K=C.d.kat;
+ if(!K.length)body.appendChild(mkEl("div","color:var(--mu);padding:16px 0 4px","Menü boş. Önce bir kategori ekle (örn. Kahvaltı, Kahveler, Tatlılar)."));
+ K.forEach((k,ki)=>{const c=mkEl("div");c.className="mqcat";const h=mkEl("div");h.className="mqch";const b=mkEl("b",null,String(k.ad||""));b.appendChild(mkEl("small",null,(k.u||[]).length+" ürün"));h.appendChild(b);
+  const ib=(t,lab,dis,fn)=>{const x=mnB(t,"mqib",fn);x.setAttribute("aria-label",lab);x.title=lab;x.disabled=!!dis;return x};
+  h.appendChild(ib("↑",k.ad+" kategorisini yukarı taşı",ki===0,async()=>{K.splice(ki-1,0,K.splice(ki,1)[0]);mnUrunListe();mnPreview();await mnKatKaydet()}));
+  h.appendChild(ib("↓",k.ad+" kategorisini aşağı taşı",ki===K.length-1,async()=>{K.splice(ki+1,0,K.splice(ki,1)[0]);mnUrunListe();mnPreview();await mnKatKaydet()}));
+  h.appendChild(ib("✎",k.ad+" kategorisini düzenle",false,()=>mnKatForm(ki)));c.appendChild(h);
+  (k.u||[]).forEach((u,ui)=>{const r=mkEl("div");r.className="mqpi"+(u.yok?" yk":"");const fs=u.foto&&C.F.get(u.foto);if(fs){const i=mkEl("img");i.src=fs;i.alt="";r.appendChild(i)}else{const np=mkEl("div");np.className="np";r.appendChild(np)}
+   const t=mkEl("div");t.className="t";t.appendChild(mkEl("b",null,String(u.ad||"")));t.appendChild(mkEl("small",null,mnFiyatYazi(u)));r.appendChild(t);
+   const sw=mkEl("label");sw.className="mqsw2";sw.appendChild(mkEl("span",null,"Bugün yok"));const cb=mkEl("input");cb.type="checkbox";cb.checked=!!u.yok;cb.setAttribute("aria-label",String(u.ad)+": bugün yok");
+   cb.onchange=async()=>{if(cb.checked)u.yok=true;else delete u.yok;r.classList.toggle("yk",cb.checked);mnPreview();await mnKatKaydet(cb.checked?"“Bugün yok” işaretlendi ✓":"Ürün yeniden menüde ✓")};sw.appendChild(cb);r.appendChild(sw);
+   const up=ib("↑",String(u.ad)+" ürününü yukarı taşı",ui===0,async()=>{k.u.splice(ui-1,0,k.u.splice(ui,1)[0]);mnUrunListe();mnPreview();await mnKatKaydet()});r.appendChild(up);
+   r.appendChild(ib("✎",String(u.ad)+" ürününü düzenle",false,()=>mnUrunForm(ki,ui)));c.appendChild(r)});
+  const ad=mkEl("div");ad.className="mqadd";ad.appendChild(mnB("＋ Bu kategoriye ürün ekle","mqgb",()=>mnUrunForm(ki,-1)));c.appendChild(ad);body.appendChild(c)});
+ if(K.length<40){const nk=mnB("＋ Yeni kategori","b b2",()=>mnKatForm(-1));nk.style.marginTop="14px";body.appendChild(nk)}}
+function mnSheet(title){const o=mkEl("div");o.className="mqed";const p=mkEl("div");p.className="mqep";o.appendChild(p);const h=mkEl("div","display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px");h.appendChild(mkEl("h2","margin:0;font-size:19px",title));
+ const x=mnB("×","mqib",()=>o.remove());x.setAttribute("aria-label","Kapat");h.appendChild(x);p.appendChild(h);o.onclick=e=>{if(e.target===o)o.remove()};o.addEventListener("keydown",e=>{if(e.key==="Escape")o.remove()});document.body.appendChild(o);return {o,p}}
+function mnFld(p,lab,opt,val,ph,ta,max){const l=mkEl("label",null,lab);l.className="mqlbl";if(opt)l.appendChild(mkEl("span","color:var(--mu2);font-weight:500"," · isteğe bağlı"));p.appendChild(l);const i=mkEl(ta?"textarea":"input");if(!ta)i.type="text";i.className="mqin";i.value=val||"";if(ph)i.placeholder=ph;if(max)i.maxLength=max;p.appendChild(i);return i}
+function mnKatForm(ki){const K=MNC.d.kat;const k=ki>=0?K[ki]:{ad:"",en:"",u:[]};const {o,p}=mnSheet(ki>=0?"Kategoriyi düzenle":"Yeni kategori");
+ const a=mnFld(p,"Kategori adı",false,k.ad,"Örn. Tatlılar",false,40),e=mnFld(p,"İngilizce adı",true,k.en,"Örn. Desserts",false,40);const er=mkEl("div");er.className="mqerr";p.appendChild(er);
+ const bar=mkEl("div");bar.className="mqbar";p.appendChild(bar);
+ bar.appendChild(mnB("Kaydet","b",async ev=>{if(!a.value.trim()){er.textContent="Kategori adını yaz.";a.focus();return}const b=ev.currentTarget;b.disabled=true;
+  const yeni={ad:a.value.trim().slice(0,40),u:k.u||[]};const en=e.value.trim().slice(0,40);if(en)yeni.en=en;if(ki>=0)K[ki]=yeni;else K.push(yeni);
+  if(await mnKatKaydet()){o.remove();mnUrunListe();mnPreview()}else b.disabled=false}));
+ if(ki>=0)bar.appendChild(mnB("Kategoriyi sil","b bd",async()=>{if(!confirm(k.ad+" kategorisi ve içindeki "+(k.u||[]).length+" ürün silinsin mi?"))return;const f=(k.u||[]).map(u=>u.foto).filter(Boolean);K.splice(ki,1);if(await mnKatKaydet("Kategori silindi ✓")){await mnFotoSil(f);o.remove();mnUrunListe();mnPreview()}}));
+ bar.appendChild(mnB("Vazgeç","b b2",()=>o.remove()));a.focus()}
+// fotoğrafı küçült: en fazla "max" piksel; WEBP (desteklenmezse JPEG); boyut sınırı "lim" karakter
+function mnKucult(file,max,lim){return new Promise((res,rej)=>{if(!/^image\/(png|jpeg|webp)$/.test(file.type)){rej(new Error("tur"));return}const r=new FileReader();r.onerror=()=>rej(new Error("okuma"));r.onload=()=>{const i=new Image();i.onerror=()=>rej(new Error("resim"));i.onload=()=>{
+ const s=Math.min(1,max/Math.max(i.width,i.height));const c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.width*s));c.height=Math.max(1,Math.round(i.height*s));const x=c.getContext("2d");x.drawImage(i,0,0,c.width,c.height);
+ let q=.82,d=c.toDataURL("image/webp",q);const webp=d.startsWith("data:image/webp");const tur=webp?"image/webp":"image/jpeg";if(!webp){x.globalCompositeOperation="destination-over";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);d=c.toDataURL(tur,q)}
+ while(d.length>lim&&q>.35){q-=.08;d=c.toDataURL(tur,q)}if(d.length>lim||!MN_IMG.test(d)){rej(new Error("boyut"));return}res(d)};i.src=r.result};r.readAsDataURL(file)})}
+function mnUrunForm(ki,ui){const C=MNC,k=C.d.kat[ki];const u0=ui>=0?k.u[ui]:{};const {o,p}=mnSheet(ui>=0?"Ürünü düzenle":"Yeni ürün");
+ p.appendChild(mkEl("div","color:var(--mu);font-size:13.5px",String(k.ad)+" kategorisi"));
+ const ad=mnFld(p,"Ürün adı",false,u0.ad,"Örn. Latte",false,80);
+ // fotoğraf
+ let FOTO={id:u0.foto||"",yeni:""};const fl=mkEl("label",null,"Fotoğraf");fl.className="mqlbl";fl.appendChild(mkEl("span","color:var(--mu2);font-weight:500"," · isteğe bağlı"));p.appendChild(fl);
+ const pu=mkEl("div");pu.className="mqphu";const thumb=()=>{const s=FOTO.yeni||(FOTO.id&&C.F.get(FOTO.id))||"";if(s){const i=mkEl("img");i.src=s;i.alt="";return i}const n=mkEl("div");n.className="np";return n};pu.appendChild(thumb());
+ const pb=mkEl("div");const fi=mkEl("input");fi.type="file";fi.accept="image/png,image/jpeg,image/webp";fi.hidden=true;
+ const fb=mnB(FOTO.id?"Değiştir":"Fotoğraf seç","b b2",()=>fi.click());const fr=mnB("Kaldır","b bd",()=>{FOTO={id:"",yeni:""};pu.replaceChild(thumb(),pu.firstChild);fr.hidden=true;fb.textContent="Fotoğraf seç"});fr.hidden=!FOTO.id;fr.style.marginLeft="6px";
+ const fn=mkEl("div","color:var(--mu2);font-size:12.5px;margin-top:6px","PNG, JPEG ya da WEBP. Otomatik küçültülür.");pb.appendChild(fb);pb.appendChild(fr);pb.appendChild(fn);pb.appendChild(fi);pu.appendChild(pb);p.appendChild(pu);
+ fi.onchange=async()=>{const f=fi.files[0];fi.value="";if(!f)return;fn.style.color="var(--mu2)";fn.textContent="Hazırlanıyor…";
+  try{const d=await mnKucult(f,900,140000);FOTO.yeni=d;pu.replaceChild(thumb(),pu.firstChild);fr.hidden=false;fb.textContent="Değiştir";fn.textContent="Hazır · "+Math.round(d.length*.75/1024)+" KB · kaydedince yüklenir"}
+  catch(e){fn.style.color="var(--rd)";fn.textContent=e.message==="tur"?"Yalnız PNG, JPEG ya da WEBP seçebilirsin.":e.message==="boyut"?"Fotoğraf çok büyük; başka bir fotoğraf dene.":"Bu dosya açılamadı."}};
+ // fiyat
+ const pl=mkEl("label",null,"Fiyat (₺)");pl.className="mqlbl";p.appendChild(pl);
+ const sw=mkEl("label");sw.className="mqsw2 on";const sc=mkEl("input");sc.type="checkbox";sc.checked=Array.isArray(u0.sec)&&u0.sec.length>0;sw.appendChild(sc);sw.appendChild(mkEl("span",null,"Seçenekli fiyat (Küçük / Büyük, Tek / Duble…)"));p.appendChild(sw);
+ const tek=mkEl("input");tek.type="text";tek.inputMode="decimal";tek.maxLength=10;tek.placeholder="Örn. 120";tek.className="mqin";tek.style.marginTop="8px";tek.value=typeof u0.f==="number"?u0.f:"";p.appendChild(tek);
+ const sb=mkEl("div");p.appendChild(sb);let SEC=(Array.isArray(u0.sec)?u0.sec:[]).map(s=>({a:String(s.a||""),e:String(s.e||""),f:typeof s.f==="number"?String(s.f):""}));while(SEC.length<2)SEC.push({a:"",e:"",f:""});
+ const ds=mnFld(p,"Açıklama",true,u0.ds,"Örn. Çift shot espresso, ipeksi süt.",true,240);
+ const det=mkEl("details");det.className="mqdet";det.appendChild(mkEl("summary",null,"İngilizce (isteğe bağlı)"));const ens=mkEl("div");ens.style.paddingBottom="12px";det.appendChild(ens);p.appendChild(det);
+ const en=mnFld(ens,"İngilizce ad",false,u0.en,"Örn. Latte",false,80),dsEn=mnFld(ens,"İngilizce açıklama",false,u0.dsEn,"",true,240);const enSec=mkEl("div");ens.appendChild(enSec);if(u0.en||u0.dsEn)det.open=true;
+ function secDraw(){sb.textContent="";enSec.textContent="";
+  SEC.forEach((s,i)=>{const r=mkEl("div");r.className="mqopr";const a=mkEl("input");a.type="text";a.className="mqin";a.placeholder=i?"Örn. Büyük":"Örn. Küçük";a.value=s.a;a.maxLength=30;a.setAttribute("aria-label","Seçenek adı");a.oninput=()=>{s.a=a.value;const t=enSec.querySelectorAll("label")[i];if(t)t.textContent="“"+(a.value||"Seçenek "+(i+1))+"” İngilizcesi"};
+   const f=mkEl("input");f.type="text";f.inputMode="decimal";f.maxLength=10;f.className="mqin";f.placeholder="Fiyat";f.value=s.f;f.setAttribute("aria-label","Seçenek fiyatı");f.oninput=()=>{s.f=f.value};
+   const x=mnB("×","mqib",()=>{SEC.splice(i,1);secDraw()});x.setAttribute("aria-label","Seçeneği sil");x.disabled=SEC.length<=2;r.appendChild(a);r.appendChild(f);r.appendChild(x);sb.appendChild(r);
+   if(sc.checked){const l=mkEl("label",null,"“"+(s.a||"Seçenek "+(i+1))+"” İngilizcesi");l.className="mqlbl";enSec.appendChild(l);const ei=mkEl("input");ei.type="text";ei.className="mqin";ei.maxLength=30;ei.value=s.e;ei.placeholder="Örn. Small";ei.oninput=()=>{s.e=ei.value};enSec.appendChild(ei)}});
+  if(SEC.length<6){const a2=mnB("＋ Seçenek ekle","mqgb",()=>{SEC.push({a:"",e:"",f:""});secDraw()});a2.style.marginTop="8px";sb.appendChild(a2)}}
+ const swp=()=>{tek.hidden=sc.checked;sb.hidden=!sc.checked;secDraw()};sc.onchange=swp;swp();
+ // etiket, alerjen, kalori
+ const det2=mkEl("details");det2.className="mqdet";det2.appendChild(mkEl("summary",null,"Etiketler, alerjenler, kalori (isteğe bağlı)"));const ex=mkEl("div");ex.style.paddingBottom="12px";det2.appendChild(ex);p.appendChild(det2);
+ if((u0.etk||[]).length||(u0.alj||[]).length||u0.kcal)det2.open=true;
+ const chips=(title,MAP,arr)=>{const l=mkEl("label",null,title);l.className="mqlbl";ex.appendChild(l);const c=mkEl("div");c.className="mqchips";const S=new Set(arr||[]);
+  Object.entries(MAP).forEach(([k2,v])=>{const b=mnB(v[0],"",()=>{S.has(k2)?S.delete(k2):S.add(k2);b.setAttribute("aria-pressed",String(S.has(k2)))});b.setAttribute("aria-pressed",String(S.has(k2)));c.appendChild(b)});ex.appendChild(c);return S};
+ const SE=chips("Etiketler",window.TPMenu.ETK,u0.etk),SA=chips("Alerjenler",window.TPMenu.ALJ,u0.alj);
+ const kc=mnFld(ex,"Kalori (kcal)",false,u0.kcal||"","Örn. 190",false,5);kc.type="number";kc.min="0";kc.inputMode="numeric";
+ const ysw=mkEl("label");ysw.className="mqsw2";ysw.style.marginTop="16px";const yc=mkEl("input");yc.type="checkbox";yc.checked=!!u0.yok;ysw.appendChild(yc);ysw.appendChild(mkEl("span",null,"Bugün yok (menüde soluk ve üstü çizili görünür)"));p.appendChild(ysw);
+ const er=mkEl("div");er.className="mqerr";p.appendChild(er);
+ const bar=mkEl("div");bar.className="mqbar";p.appendChild(bar);
+ bar.appendChild(mnB("Kaydet","b",async ev=>{er.textContent="";const n=ad.value.trim();if(!n){er.textContent="Ürün adını yaz.";ad.focus();return}
+  const o2={ad:n.slice(0,80)};const add=(key,val)=>{if(val)o2[key]=val};add("en",en.value.trim().slice(0,80));add("ds",ds.value.trim().slice(0,240));add("dsEn",dsEn.value.trim().slice(0,240));
+  const say=v=>{const x=parseFloat(String(v).replace(",","."));return isFinite(x)&&x>=0&&x<=1e6?Math.round(x*100)/100:null};
+  if(sc.checked){const ok=SEC.filter(s=>s.a.trim()&&say(s.f)!==null);if(ok.length<2){er.textContent="Seçenekli fiyat için en az iki seçeneğin adını ve fiyatını yaz.";return}o2.sec=ok.map(s=>{const z={a:s.a.trim().slice(0,30),f:say(s.f)};if(s.e.trim())z.e=s.e.trim().slice(0,30);return z})}
+  else{const f=say(tek.value);if(f===null){er.textContent="Fiyatı yaz (örn. 120).";tek.focus();return}o2.f=f}
+  if(SE.size)o2.etk=[...SE];if(SA.size)o2.alj=[...SA];const kk=parseInt(kc.value,10);if(kk>0&&kk<=20000)o2.kcal=kk;if(yc.checked)o2.yok=true;
+  const b=ev.currentTarget;b.disabled=true;const eskiF=u0.foto||"";let silinecek=[];
+  try{if(FOTO.yeni){const fid="u"+mnRand(7);await setDoc(doc(db,"menufoto",C.id+"_"+fid),{u:FOTO.yeni});C.F.set(fid,FOTO.yeni);o2.foto=fid;if(eskiF)silinecek.push(eskiF)}
+   else if(FOTO.id){o2.foto=FOTO.id}else if(eskiF)silinecek.push(eskiF)}
+  catch(x){b.disabled=false;er.textContent="Fotoğraf yüklenemedi: "+(x.code||x.message);return}
+  if(!Array.isArray(k.u))k.u=[];if(ui>=0)k.u[ui]=o2;else{if(k.u.length>=100){b.disabled=false;er.textContent="Bir kategoride en fazla 100 ürün olabilir.";return}k.u.push(o2)}
+  if(await mnKatKaydet()){await mnFotoSil(silinecek);o.remove();mnUrunListe();mnPreview()}else b.disabled=false}));
+ if(ui>=0)bar.appendChild(mnB("Ürünü sil","b bd",async()=>{if(!confirm(String(u0.ad)+" silinsin mi?"))return;k.u.splice(ui,1);if(await mnKatKaydet("Ürün silindi ✓")){await mnFotoSil([u0.foto]);o.remove();mnUrunListe();mnPreview()}}));
+ bar.appendChild(mnB("Vazgeç","b b2",()=>o.remove()));ad.focus()}
+
+// ---- görünüm (yalnız sistem yöneticisi) ----
+function mnKontrast(a,b){const L=h=>{const n=parseInt(h.slice(1),16);return[(n>>16)&255,(n>>8)&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0)};const x=L(a),y=L(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function mnGorunum(body){if(!isRoot())return;const C=MNC,d=C.d;const ilk=JSON.stringify([d.ad,d.alt,d.altEn,d.renk]);
+ const c=mkEl("div");c.className="mqpane";body.appendChild(c);
+ c.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Menü bilgileri"));
+ const ad=mnFld(c,"İşletme adı",false,d.ad,"",false,80);ad.oninput=()=>{d.ad=ad.value;mnPreview()};
+ const al=mnFld(c,"Alt yazı",true,d.alt,"Örn. Moda, Kadıköy",false,80);al.oninput=()=>{d.alt=al.value;mnPreview()};
+ const ale=mnFld(c,"Alt yazı (İngilizce)",true,d.altEn,"",false,80);ale.oninput=()=>{d.altEn=ale.value;mnPreview()};
+ const c2=mkEl("div");c2.className="mqpane";body.appendChild(c2);c2.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Renkler"));c2.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:10px","Hazır bir renk seç, sonra istersen aşağıdan ince ayar yap."));
+ const pre=mkEl("div");pre.className="mqpre";c2.appendChild(pre);const cl=mkEl("div");cl.className="mqcl";const ok=mkEl("div");ok.className="mqok";
+ const preDraw=()=>{pre.textContent="";MN_PRESET.forEach(p=>{const b=mnB("","",()=>{d.renk={bg:p.bg,ac:p.ac,tx:p.tx};preDraw();clDraw();mnPreview()});const sw=mkEl("span");sw.className="mqsw";[p.bg,p.ac,p.tx].forEach(x=>{const i=mkEl("i");i.style.background=x;sw.appendChild(i)});b.appendChild(sw);b.appendChild(document.createTextNode(p.ad));b.setAttribute("aria-pressed",String(d.renk.bg===p.bg&&d.renk.ac===p.ac&&d.renk.tx===p.tx));pre.appendChild(b)})};
+ const okDraw=()=>{ok.textContent="";const k1=mnKontrast(d.renk.tx,d.renk.bg),k2=mnKontrast(d.renk.ac,d.renk.bg),m=Math.min(k1,k2*1.5);ok.className="mqok"+(m<3?" kt":m<4.5?" zy":"");ok.appendChild(mkEl("i"));ok.appendChild(mkEl("span",null,m<3?"Okunması zor: yazı ya da vurgu rengi arka planla çok yakın.":m<4.5?"Okunabilir, ama güneş altında zorlanabilir.":"Okunabilirlik iyi."))};
+ const clDraw=()=>{cl.textContent="";[["bg","Arka plan"],["ac","Vurgu (fiyat, düğme)"],["tx","Yazı"]].forEach(([k,t])=>{const l=mkEl("label");const i=mkEl("input");i.type="color";i.value=d.renk[k];const sp=mkEl("span",null,t);const sm=mkEl("small",null,String(d.renk[k]).toUpperCase());sp.appendChild(sm);
+  i.oninput=()=>{if(/^#[0-9a-fA-F]{6}$/.test(i.value)){d.renk=Object.assign({},d.renk,{[k]:i.value});sm.textContent=i.value.toUpperCase();okDraw();preDraw();mnPreview()}};l.appendChild(i);l.appendChild(sp);cl.appendChild(l)});okDraw()};
+ c2.appendChild(mkEl("div","font-weight:650;font-size:13.5px;margin:14px 0 6px","Kendi renklerin"));c2.appendChild(cl);c2.appendChild(ok);preDraw();clDraw();
+ const er=mkEl("div");er.className="mqerr";const bar=mkEl("div");bar.className="mqbar";
+ bar.appendChild(mnB("Görünümü kaydet","b",async ev=>{er.textContent="";const n=d.ad.trim();if(!n){er.textContent="İşletme adını yaz.";return}const b=ev.currentTarget;b.disabled=true;
+  try{await updateDoc(doc(db,"menu",C.id),{ad:n.slice(0,80),alt:d.alt.trim().slice(0,80),altEn:d.altEn.trim().slice(0,80),renk:{bg:d.renk.bg,ac:d.renk.ac,tx:d.renk.tx},guncel:serverTimestamp()});
+   const m=MNL.find(x=>x.id===C.id);if(m)Object.assign(m,{ad:n,alt:d.alt,altEn:d.altEn,renk:Object.assign({},d.renk)});mnTitle(n,"Ürünleri, görünümü ve yayını buradan yönet.");tst("Görünüm kaydedildi · 10 dakika içinde menüde ✓",true)}
+  catch(x){er.textContent="Kaydedilemedi: "+(x.code||x.message)}b.disabled=false}));
+ bar.appendChild(mnB("Değişiklikleri geri al","b b2",()=>{const z=JSON.parse(ilk);d.ad=z[0];d.alt=z[1];d.altEn=z[2];d.renk=z[3];mnDraw()}));c2.appendChild(er);c2.appendChild(bar);
+ // logo ve kapak: seçince hemen kaydedilir
+ const c3=mkEl("div");c3.className="mqpane";body.appendChild(c3);c3.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Logo ve kapak"));c3.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:10px","Kapak, menünün en üstündeki geniş görsel. PNG, JPEG ya da WEBP. Seçince hemen kaydedilir."));
+ const up=mkEl("div");up.className="mqup";c3.appendChild(up);const fn=mkEl("div");fn.className="mqerr";c3.appendChild(fn);
+ [["logo","l","Logo","Kare, en az 200 px",420,120000],["kapak","k","Kapak görseli","Yatay, en az 900 px",1400,280000]].forEach(([key,pre1,t,s,max,lim])=>{const box=mkEl("div");box.className="mqupi";
+  const th=d[key]&&C.F.get(d[key]);if(th){const i=mkEl("img");i.src=th;i.alt="";box.appendChild(i)}else{const n=mkEl("div");n.className="np";box.appendChild(n)}
+  const tx=mkEl("div","flex:1;min-width:0");tx.appendChild(mkEl("b","display:block;font-size:14px",t));tx.appendChild(mkEl("small","color:var(--mu2)",s));box.appendChild(tx);
+  const fi=mkEl("input");fi.type="file";fi.accept="image/png,image/jpeg,image/webp";fi.hidden=true;box.appendChild(fi);
+  box.appendChild(mnB(d[key]?"Değiştir":"Seç","b b2",()=>fi.click()));if(d[key])box.appendChild(mnB("Kaldır","b bd",async()=>{const eski=d[key];try{await updateDoc(doc(db,"menu",C.id),{[key]:"",guncel:serverTimestamp()});d[key]="";const m=MNL.find(x=>x.id===C.id);if(m)m[key]="";await mnFotoSil([eski]);tst(t+" kaldırıldı ✓",true);mnDraw()}catch(x){fn.textContent="Kaldırılamadı: "+(x.code||x.message)}}));
+  fi.onchange=async()=>{const f=fi.files[0];fi.value="";if(!f)return;fn.textContent="";fn.style.color="var(--mu)";fn.textContent=t+" hazırlanıyor…";
+   try{const u=await mnKucult(f,max,lim);const fid=pre1+mnRand(7),eski=d[key];await setDoc(doc(db,"menufoto",C.id+"_"+fid),{u});await updateDoc(doc(db,"menu",C.id),{[key]:fid,guncel:serverTimestamp()});
+    C.F.set(fid,u);d[key]=fid;const m=MNL.find(x=>x.id===C.id);if(m)m[key]=fid;if(eski)await mnFotoSil([eski]);fn.textContent="";tst(t+" kaydedildi ✓",true);mnDraw()}
+   catch(e){fn.style.color="var(--rd)";fn.textContent=e.message==="tur"?"Yalnız PNG, JPEG ya da WEBP seçebilirsin.":e.message==="boyut"?"Görsel çok büyük; başka bir görsel dene.":e.code?"Kaydedilemedi: "+e.code:"Bu dosya açılamadı."}};up.appendChild(box)})}
+
+// ---- yayın, karta bağlama, QR, sahipler, silme (yalnız sistem yöneticisi) ----
+async function mnKartLink(code,url){const c=ALL.find(x=>x.id===code);if(!c)throw new Error("Kart bulunamadı: "+code);await cUpd(doc(db,"cards",code),{menu:url});c.menu=url}
+function mnYayin(body){if(!isRoot())return;const C=MNC,d=C.d,url=mnUrl(d.adres);
+ const c=mkEl("div");c.className="mqpane";body.appendChild(c);c.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Menü adresi"));c.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:10px","Müşteri bu adresle açar. Değiştirirsen eski link ve basılmış QR kodlar çalışmaz."));
+ const u=mkEl("div");u.className="mqurl";u.appendChild(mkEl("span",null,"taplay.com.tr/menu/"));const ai=mkEl("input");ai.type="text";ai.maxLength=40;ai.value=d.adres;ai.setAttribute("aria-label","Menü adresi");u.appendChild(ai);c.appendChild(u);
+ ai.oninput=()=>{ai.value=ai.value.toLocaleLowerCase("tr").replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").slice(0,40)};
+ const er=mkEl("div");er.className="mqerr";c.appendChild(er);
+ const st=mkEl("div","display:flex;gap:8px;align-items:center;color:var(--mu);font-size:13px;margin-top:10px");st.appendChild(mkEl("span","width:8px;height:8px;border-radius:99px;background:var(--acd);flex:none"));st.appendChild(mkEl("span",null,"Yayında · değişiklikler en geç 10 dakika içinde menüde görünür. İlk yayında sayfanın açılması 15 dakikayı bulabilir."));c.appendChild(st);
+ const bar=mkEl("div");bar.className="mqbar";c.appendChild(bar);
+ bar.appendChild(mnB("Adresi kaydet","b",async ev=>{er.textContent="";const a=ai.value.replace(/^-+|-+$/g,"");if(a===d.adres){er.textContent="Adres zaten bu.";return}
+  if(!MN_ADRES.test(a)){er.textContent="Yalnız küçük harf, rakam ve tire; en fazla 40 karakter.";return}if(MNL.some(m=>m.id!==C.id&&m.adres===a)){er.textContent="Bu adres başka bir menüde kullanılıyor.";return}
+  if(!confirm("Adres "+mnUrl(a)+" olacak. Eski link ve basılmış QR kodlar artık çalışmayacak. Devam edilsin mi?"))return;const b=ev.currentTarget;b.disabled=true;
+  try{await updateDoc(doc(db,"menu",C.id),{adres:a,guncel:serverTimestamp()});d.adres=a;const m=MNL.find(x=>x.id===C.id);if(m)m.adres=a;
+   if(d.kart){try{await mnKartLink(d.kart,mnUrl(a))}catch(x){msg("Kartın menü linki güncellenemedi: "+(x.code||x.message))}}tst("Adres kaydedildi ✓",true);mnDraw()}catch(x){b.disabled=false;er.textContent="Kaydedilemedi: "+(x.code||x.message)}}));
+ bar.appendChild(mnB("Linki kopyala","b b2",()=>shKopyala(url)));
+ const op=mkEl("a",null,"Menüyü aç");op.className="b b2";op.href=url;op.target="_blank";op.rel="noopener";op.style.textDecoration="none";bar.appendChild(op);
+ // karta bağla
+ const c2=mkEl("div");c2.className="mqpane";body.appendChild(c2);c2.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Karta bağla"));
+ c2.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:10px","İşaretlersen seçtiğin işletme kartındaki “Menü” düğmesi bu menüyü açar. İşareti kaldırırsan kartın eski menü linki geri konur."));
+ const sw=mkEl("label");sw.className="mqsw2 on";const cb=mkEl("input");cb.type="checkbox";cb.checked=!!d.kart;sw.appendChild(cb);sw.appendChild(mkEl("span",null,"Bu menüyü karta bağla"));c2.appendChild(sw);
+ const sel=mkEl("select");sel.className="mqin";sel.style.marginTop="10px";const o0=mkEl("option",null,"Kart seç…");o0.value="";sel.appendChild(o0);
+ ALL.slice().sort((a,b)=>kartAd(a).localeCompare(kartAd(b),"tr")).forEach(x=>{const o=mkEl("option",null,kartAd(x)+" · "+x.id);o.value=x.id;sel.appendChild(o)});sel.value=d.kart||"";sel.hidden=!cb.checked;c2.appendChild(sel);
+ const er2=mkEl("div");er2.className="mqerr";c2.appendChild(er2);const bar2=mkEl("div");bar2.className="mqbar";c2.appendChild(bar2);
+ cb.onchange=()=>{sel.hidden=!cb.checked};
+ bar2.appendChild(mnB("Bağlantıyı kaydet","b",async ev=>{er2.textContent="";const yeni=cb.checked?sel.value:"";if(cb.checked&&!yeni){er2.textContent="Bir kart seç.";return}if(yeni===d.kart){er2.textContent="Değişiklik yok.";return}
+  const b=ev.currentTarget;b.disabled=true;
+  try{let eskiLink=d.kartEski||"";
+   if(d.kart){const c0=ALL.find(x=>x.id===d.kart);if(c0&&c0.menu===mnUrl(d.adres))await mnKartLink(d.kart,eskiLink);eskiLink=""}
+   if(yeni){const c1=ALL.find(x=>x.id===yeni);eskiLink=c1&&typeof c1.menu==="string"&&c1.menu!==mnUrl(d.adres)?c1.menu.slice(0,1000):"";await mnKartLink(yeni,mnUrl(d.adres))}
+   await updateDoc(doc(db,"menu",C.id),{kart:yeni,kartEski:eskiLink,guncel:serverTimestamp()});d.kart=yeni;d.kartEski=eskiLink;const m=MNL.find(x=>x.id===C.id);if(m){m.kart=yeni;m.kartEski=eskiLink}
+   tst(yeni?"Menü karta bağlandı · 10 dakika içinde kartta ✓":"Bağlantı kaldırıldı ✓",true);mnDraw()}catch(x){b.disabled=false;er2.textContent="Kaydedilemedi: "+(x.code||x.message)}}));
+ // QR
+ const c3=mkEl("div");c3.className="mqpane";body.appendChild(c3);c3.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","QR kod"));c3.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:10px","Masalara koyacağın QR. Okutan müşteri menüyü açar."));
+ c3.appendChild(mnB("⬇ QR indir (PNG)","b",async()=>{try{const b=await qrPngL(url,d.ad.slice(0,22)||"Menü","QR Menü");const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="menu-"+d.adres+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);tst("QR indirildi ✓",true)}catch(x){msg("QR indirilemedi: "+x.message)}}));
+ // kimler görüyor
+ const c4=mkEl("div");c4.className="mqpane";body.appendChild(c4);c4.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Bu menüyü kim düzenleyebilir?"));
+ const ls=mkEl("div","color:var(--mu);font-size:13.5px;margin:6px 0 10px","Yükleniyor…");c4.appendChild(ls);
+ getDoc(doc(db,"menusahip",C.id)).then(s=>{const e=s.exists()&&Array.isArray(s.data().e)?s.data().e:[];ls.textContent=e.length?"İşletme sahibi: "+e.join(", "):"Henüz kimseye verilmedi. Yalnız sen düzenleyebilirsin."}).catch(()=>{ls.textContent="Liste okunamadı."});
+ c4.appendChild(mnB("Kullanıcılar ekranına git","b b2",()=>goView("us")));
+ c4.appendChild(mkEl("div","color:var(--mu2);font-size:12.5px;margin-top:8px","İşletme sahibine menü vermek için Kullanıcılar ekranında kişiyi düzenle ve “Neleri görecek?” listesinden bu menüyü işaretle."));
+ // sil
+ const c5=mkEl("div");c5.className="mqpane";body.appendChild(c5);c5.appendChild(mkEl("h3","margin:0 0 2px;font-size:16px","Menüyü sil"));c5.appendChild(mkEl("div","color:var(--mu);font-size:13px;margin-bottom:10px","Menü sayfası 10 dakika içinde siteden kalkar. Karta bağlıysa kartın eski menü linki geri konur. Geri alınamaz."));
+ c5.appendChild(mnB("Menüyü sil","b bd",async ev=>{if(!confirm(d.ad+" menüsü ve tüm fotoğrafları silinsin mi? Geri alınamaz."))return;const b=ev.currentTarget;b.disabled=true;
+  try{if(d.kart){const c0=ALL.find(x=>x.id===d.kart);if(c0&&c0.menu===mnUrl(d.adres)){try{await mnKartLink(d.kart,d.kartEski||"")}catch(e){}}}
+   const f=mnFotoIds();await setDoc(doc(db,"menusil",C.id),{t:serverTimestamp()});await deleteDoc(doc(db,"menu",C.id));try{await deleteDoc(doc(db,"menusahip",C.id))}catch(e){}await mnFotoSil(f);
+   tst("Menü silindi ✓",true);await mnLoad();mnList()}catch(x){b.disabled=false;msg("Silinemedi: "+(x.code||x.message))}}))}
+
 async function sdLoadProgs(){
  if(ROLE==="kasiyer"){const u=await getDoc(doc(db,"users",(auth.currentUser.email||"").toLowerCase()));SD_SP=u.exists()?String(u.data().sp||""):"";
   if(!SD_SP){SDP=[];return}const p=await getDoc(doc(db,"sadakat",SD_SP));SDP=p.exists()?[{id:p.id,...p.data()}]:[];return}
