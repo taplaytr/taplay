@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; connect-src https://*.googleapis.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<title>TaPlay · Şifre</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f5f6f8;color:#15171c;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}
+main{min-height:100vh;display:grid;place-items:center;padding:20px}
+.k{width:100%;max-width:420px;background:#fff;border:1px solid #e6e8ec;border-radius:22px;padding:28px 24px;box-shadow:0 10px 40px rgba(17,19,24,.06)}
+.lg{display:inline-flex;align-items:center;background:#111318;border-radius:14px;padding:10px 14px;margin-bottom:22px}
+.lg img{height:30px;width:auto}
+h1{font-size:22px;line-height:1.25;margin:0 0 6px}
+p{margin:0 0 16px;color:#6b7280;font-size:14.5px}
+.em{font-weight:700;color:#15171c;overflow-wrap:anywhere}
+label{display:block;font-size:13.5px;font-weight:650;margin:12px 0 6px}
+input[type=password],input[type=text]{width:100%;border:1px solid #d6dae1;border-radius:14px;padding:13px 14px;font-size:16px;background:#fff;color:#15171c;outline:none}
+input:focus{border-color:#111318;box-shadow:0 0 0 3px #f3ffd6}
+.gs{display:flex;gap:8px;align-items:center;font-size:13.5px;margin:10px 0 0;font-weight:500;cursor:pointer}
+.ip{font-size:12.5px;color:#6b7280;margin-top:8px}
+.bar{height:6px;border-radius:9px;background:#eef0f3;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#d92d20;transition:width .2s,background .2s}
+.err{color:#b42318;font-size:14px;min-height:20px;margin:12px 0 4px}
+button,.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:700;background:#111318;color:#fff;cursor:pointer;text-align:center;text-decoration:none;margin-top:8px}
+button:disabled{opacity:.55;cursor:default}
+.ok{width:54px;height:54px;border-radius:50%;background:#f3ffd6;color:#4d6b00;display:grid;place-items:center;font-size:28px;font-weight:800;margin-bottom:14px}
+.no{background:#fde8e8;color:#b42318}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<div class="k">
+ <div class="lg"><img src="taplay-logo.png" alt="TaPlay"></div>
+ <div id="yuk"><p>Bağlantı kontrol ediliyor…</p></div>
+
+ <div id="f" hidden>
+  <h1 id="bs">Şifreni belirle</h1>
+  <p>Hesap: <span class="em" id="em"></span></p>
+  <label for="p1">Yeni şifre</label>
+  <input type="password" id="p1" autocomplete="new-password" maxlength="128">
+  <div class="bar"><i id="gb"></i></div>
+  <div class="ip">En az 10 karakter. Harf ile birlikte rakam ya da işaret kullan.</div>
+  <label for="p2">Yeni şifre (tekrar)</label>
+  <input type="password" id="p2" autocomplete="new-password" maxlength="128">
+  <label class="gs"><input type="checkbox" id="gc"> Şifreyi göster</label>
+  <div class="err" id="er"></div>
+  <button type="button" id="sv">Şifreyi kaydet</button>
+ </div>
+
+ <div id="son" hidden>
+  <div class="ok" id="ik">✓</div>
+  <h1 id="st"></h1>
+  <p id="sp"></p>
+  <a class="btn" id="gt" href="https://taplay.com.tr/yonetim.html">Panele git</a>
+ </div>
+</div>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,verifyPasswordResetCode,confirmPasswordReset,applyActionCode,checkActionCode} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyBBv49ONX6jrE2Q98VuAGWoQmrJ0748Z9Y",authDomain:"taplay-c75bf.firebaseapp.com",projectId:"taplay-c75bf",appId:"1:53700546921:web:9f7eac1035557387a26df8"});
+const auth=getAuth(app);auth.languageCode="tr";
+const $=id=>document.getElementById(id);
+const PANEL="https://taplay.com.tr/yonetim.html";
+const q=new URLSearchParams(location.search),mode=q.get("mode")||"",code=q.get("oobCode")||"";
+// Donus adresi yalniz kendi sitemiz olabilir (baska siteye yonlendirme yapilmaz)
+let devam=PANEL,davet=false;
+try{const c=new URL(q.get("continueUrl")||"");if(c.protocol==="https:"&&c.hostname==="taplay.com.tr"){devam=c.origin+c.pathname;davet=c.searchParams.get("davet")==="1"}}catch(e){}
+$("gt").href=devam;
+// Adres cubugundaki tek kullanimlik kodu gecmisten sil
+try{history.replaceState(null,"",location.pathname)}catch(e){}
+const goster=(id)=>{["yuk","f","son"].forEach(x=>$(x).hidden=x!==id)};
+const sonuc=(ok,baslik,metin,dugme)=>{$("ik").textContent=ok?"✓":"!";$("ik").className="ok"+(ok?"":" no");$("st").textContent=baslik;$("sp").textContent=metin;$("gt").hidden=!dugme;goster("son")};
+const kodHata=c=>/expired/.test(c)?"Bu bağlantının süresi dolmuş.":/invalid-action-code|invalid-oob/.test(c)?"Bu bağlantı geçersiz ya da daha önce kullanılmış.":/user-disabled/.test(c)?"Bu hesap kapatılmış.":/user-not-found/.test(c)?"Bu hesap bulunamadı.":/network/.test(c)?"İnternet bağlantını kontrol edip sayfayı yenile.":"Bağlantı açılamadı.";
+const ZAYIF=["1234567890","0123456789","qwertyuiop","asdfghjkl","password","sifre1234","taplay123","1111111111","0000000000","abcdefghij"];
+let EM="";
+function kontrol(p){p=String(p||"");if(p.length<10)return "Şifre en az 10 karakter olmalı.";if(p.length>128)return "Şifre çok uzun.";
+ const l=p.toLowerCase();if(/^(.)\1+$/.test(p))return "Aynı karakteri tekrarlama.";if(ZAYIF.some(z=>l.includes(z)))return "Bu şifre çok kolay tahmin edilir.";
+ const ad=EM.split("@")[0].toLowerCase();if(ad.length>=4&&l.includes(ad))return "Şifre e-posta adını içermesin.";
+ const t=(/[a-zçğıöşü]/.test(p)?1:0)+(/[A-ZÇĞİÖŞÜ]/.test(p)?1:0)+(/\d/.test(p)?1:0)+(/[^A-Za-z0-9çğıöşüÇĞİÖŞÜ]/.test(p)?1:0);
+ if(t<2&&p.length<16)return "Harf ile birlikte rakam ya da işaret de kullan (ya da en az 16 karakter yaz).";return ""}
+function guc(p){let s=0;if(p.length>=10)s++;if(p.length>=14)s++;if(/\d/.test(p)&&/[a-zçğıöşü]/i.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;if(/[A-ZÇĞİÖŞÜ]/.test(p)&&/[a-zçğıöşü]/.test(p))s++;
+ if(kontrol(p))s=Math.min(s,1);const g=$("gb");g.style.width=(s*20)+"%";g.style.background=s<=1?"#d92d20":s<=3?"#f79009":"#4d9b00"}
+async function basla(){
+ if(!code){sonuc(false,"Bağlantı eksik","E-postadaki bağlantıyı tam olarak açtığından emin ol.",false);return}
+ if(mode==="resetPassword"){
+  try{EM=await verifyPasswordResetCode(auth,code)}catch(x){sonuc(false,"Bağlantı açılamadı",kodHata(String(x.code||""))+" Yeni bağlantı için TaPlay ile iletişime geç.",true);return}
+  $("em").textContent=EM;$("bs").textContent=davet?"Şifreni belirle":"Yeni şifre belirle";document.title="TaPlay · "+$("bs").textContent;goster("f");$("p1").focus();
+  $("p1").oninput=()=>{guc($("p1").value);$("er").textContent=""};$("p2").oninput=()=>{$("er").textContent=""};
+  $("gc").onchange=()=>{const t=$("gc").checked?"text":"password";$("p1").type=t;$("p2").type=t};
+  const kaydet=async()=>{const p=$("p1").value,h=kontrol(p);if(h){$("er").textContent=h;return}
+   if(p!==$("p2").value){$("er").textContent="Şifreler aynı değil.";return}
+   $("sv").disabled=true;$("er").textContent="";
+   try{await confirmPasswordReset(auth,code,p);sonuc(true,davet?"Şifren belirlendi":"Şifren değiştirildi","Artık e-posta adresin ve yeni şifrenle panele girebilirsin.",true)}
+   catch(x){$("sv").disabled=false;const c=String(x.code||"");$("er").textContent=/weak-password|password-does-not-meet/.test(c)?"Bu şifre yeterince güçlü değil.":/too-many/.test(c)?"Çok fazla deneme. Biraz bekleyip tekrar dene.":kodHata(c)}};
+  $("sv").onclick=kaydet;$("p2").onkeydown=e=>{if(e.key==="Enter")kaydet()};
+  return}
+ if(mode==="verifyEmail"){
+  try{await applyActionCode(auth,code);sonuc(true,"E-posta doğrulandı","Teşekkürler, e-posta adresin doğrulandı.",true)}catch(x){sonuc(false,"Doğrulanamadı",kodHata(String(x.code||"")),true)}
+  return}
+ if(mode==="recoverEmail"){
+  try{const i=await checkActionCode(auth,code);await applyActionCode(auth,code);sonuc(true,"E-posta geri alındı","Hesabının e-posta adresi eski hâline döndü: "+String((i.data&&i.data.email)||"")+". Güvenlik için şifreni de değiştirmeni öneririz.",true)}
+  catch(x){sonuc(false,"İşlem yapılamadı",kodHata(String(x.code||"")),true)}
+  return}
+ sonuc(false,"Bilinmeyen bağlantı","Bu bağlantı tanınmadı. E-postadaki bağlantıyı yeniden aç.",true)}
+basla();
+</script>
+</body>
+</html>
