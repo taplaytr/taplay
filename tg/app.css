@@ -216,6 +216,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{ou
 .alin .soz{font-size:clamp(40px,13vw,96px);font-weight:850;letter-spacing:-.03em;line-height:1.02;overflow-wrap:anywhere}
 .alin .ust2{position:absolute;top:calc(64px + var(--safe-t));left:0;right:0;font-weight:800;font-size:22px;color:var(--mu);font-variant-numeric:tabular-nums}
 .alin .ipucu{position:absolute;bottom:calc(18px + var(--safe-b));left:0;right:0;font-size:13px;color:var(--mu)}
+/* Alnindaki Ne?: donme kilidi aciksa yazi telefonun yatirildigi yone cevrilir */
+.alin.yr,.alin.yl{position:fixed;inset:auto;top:50%;left:50%;width:100vh;width:100dvh;height:100vw;z-index:4}
+.alin.yr{transform:translate(-50%,-50%) rotate(90deg)}.alin.yl{transform:translate(-50%,-50%) rotate(-90deg)}
+.alin.yr .soz,.alin.yl .soz{font-size:clamp(40px,12vh,110px)}
+.alin.yr .ust2,.alin.yl .ust2{top:18px}.alin.yr .ipucu,.alin.yl .ipucu{bottom:14px}
 
 /* bomba */
 .bmb{margin:auto 0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
