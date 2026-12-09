@@ -2,6 +2,10 @@
 import { el, btn, SES, titre, karistir, icerik } from "../ui.js";
 import { seg, zaman, ekran, icerikHata, gizlenince } from "./ortak.js";
 
+// iPhone ivme degerlerini Android'e (W3C) gore ters isaretle verir; hepsi tek yone cevrilir.
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const ISARET = IOS ? -1 : 1;
+
 export default async function (ctx) {
   const kok = ctx.kok;
   ekran(kok, "Yükleniyor…", "");
@@ -9,9 +13,40 @@ export default async function (ctx) {
   const kat = Object.keys(veri);
   let secKat = kat[0], sure = 60, z = null, oyunda = false, egme = false, g0 = null, kilit = false, son = [];
   ctx.cikisiSor(() => oyunda);
-  const temizle = () => { if (z) z.durdur(); z = null; window.removeEventListener("devicemotion", hareket); ctx.tamEkran(false); };
+  const temizle = () => { if (z) z.durdur(); z = null; window.removeEventListener("devicemotion", hareket); yanBirak(); ctx.tamEkran(false); };
   ctx.temizle(temizle);
   gizlenince(ctx, () => { if (oyunda) bitir(); });
+
+  // Telefon alinda yatay durur. Donme kilidi acik olsa da yazi, telefonun yatirildigi yone cevrilir.
+  let yon = 0, yanAcik = false; // 0: cevirme yok, 90: saat yonunde, -90: tersine
+  function yonUygula() {
+    if (!alan) return;
+    const dikey = window.innerWidth < window.innerHeight;
+    const y = dikey ? (yon || 90) : 0;
+    alan.classList.toggle("yr", y === 90); alan.classList.toggle("yl", y === -90); alan.dataset.yon = String(y);
+  }
+  function yonOku(e) {
+    const a = e.accelerationIncludingGravity; if (!a || a.x == null) return;
+    const g = Math.hypot(a.x || 0, a.y || 0, a.z || 0) || 9.8; const gx = ISARET * a.x / g;
+    if (Math.abs(gx) > 0.55) { const y = gx > 0 ? 90 : -90; if (y !== yon) { yon = y; yonUygula(); } }
+  }
+  function yanKilit() {
+    // Android: tam ekran + yatay kilit. iPhone desteklemez; orada yazi cevrilerek cozulur.
+    try {
+      const d = document.documentElement;
+      const p = (!document.fullscreenElement && d.requestFullscreen) ? d.requestFullscreen({ navigationUI: "hide" }) : Promise.resolve();
+      p.then(() => screen.orientation && screen.orientation.lock ? screen.orientation.lock("landscape") : null).catch(() => {});
+    } catch (e) { /* desteklenmiyor */ }
+  }
+  function yanAc() {
+    if (yanAcik) return; yanAcik = true;
+    window.addEventListener("devicemotion", yonOku); window.addEventListener("resize", yonUygula);
+  }
+  function yanBirak() {
+    window.removeEventListener("devicemotion", yonOku); window.removeEventListener("resize", yonUygula); yanAcik = false;
+    try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) { /* yok */ }
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {}); } catch (e) { /* yok */ }
+  }
 
   function ayarEkrani() {
     oyunda = false; temizle(); kok.textContent = "";
@@ -30,6 +65,7 @@ export default async function (ctx) {
 
   async function hazirla() {
     // iPhone'da hareket izni bir dokunuşla istenir
+    yanKilit();
     egme = false;
     try {
       if (typeof DeviceMotionEvent !== "undefined") {
@@ -45,6 +81,7 @@ export default async function (ctx) {
     oyunda = true; ctx.tamEkran(true); kok.textContent = "";
     alan = el("div", "alin"); ustE = el("div", "ust2"); sozE = el("div", "soz"); const ip = el("div", "ipucu", egme ? "Öne eğ: doğru · Geriye eğ: pas · Dokunarak da olur" : "Sağa dokun: doğru · Sola dokun: pas");
     alan.appendChild(ustE); alan.appendChild(sozE); alan.appendChild(ip); kok.appendChild(alan);
+    yonUygula(); if (egme) yanAc(); else window.addEventListener("resize", yonUygula);
     let n = 3; sozE.textContent = "Alnına koy"; ustE.textContent = secKat;
     const t = setInterval(() => {
       if (!oyunda) { clearInterval(t); return; }
@@ -60,7 +97,12 @@ export default async function (ctx) {
     yeniKart();
     z = zaman(sure, k => { ustE.textContent = k + " sn"; if (k <= 5 && k > 0 && k !== basla.s) { basla.s = k; SES.tik(); } }, bitir); z.basla();
     if (egme) window.addEventListener("devicemotion", hareket);
-    alan.onpointerdown = e => { if (!z) return; const r = alan.getBoundingClientRect(); karar(e.clientX - r.left > r.width / 2 ? "d" : "p"); };
+    alan.onpointerdown = e => {
+      if (!z) return; const r = alan.getBoundingClientRect(); const y = Number(alan.dataset.yon || 0);
+      // Yazi cevrildiyse "sag", ekranda alt (90) ya da ust (-90) taraftir.
+      const sag = y === 90 ? e.clientY - r.top > r.height / 2 : y === -90 ? e.clientY - r.top < r.height / 2 : e.clientX - r.left > r.width / 2;
+      karar(sag ? "d" : "p");
+    };
   }
   function yeniKart() { alan.classList.remove("dogru", "pas"); sozE.textContent = deste.length ? deste[di % deste.length] : "—"; }
   function karar(t) {
@@ -74,7 +116,7 @@ export default async function (ctx) {
   let notr = true;
   function hareket(e) {
     const a = e.accelerationIncludingGravity; if (!a || a.z == null) return;
-    const g = Math.hypot(a.x || 0, a.y || 0, a.z || 0) || 9.8; const zz = a.z / g;
+    const g = Math.hypot(a.x || 0, a.y || 0, a.z || 0) || 9.8; const zz = ISARET * a.z / g;
     if (g0 === null) { g0 = zz; return; }
     const d = zz - g0;
     if (notr && !kilit) { if (d < -0.6) { notr = false; karar("d"); } else if (d > 0.6) { notr = false; karar("p"); } }
@@ -82,7 +124,7 @@ export default async function (ctx) {
   }
   function bitir() {
     if (!oyunda) return; oyunda = false;
-    if (z) z.durdur(); z = null; window.removeEventListener("devicemotion", hareket); ctx.tamEkran(false);
+    if (z) z.durdur(); z = null; window.removeEventListener("devicemotion", hareket); yanBirak(); ctx.tamEkran(false);
     SES.bitti(); titre([200, 80, 200]);
     const d = son.filter(s => s[1] === "d").length;
     kok.textContent = ""; const e = el("div", "ekr");
