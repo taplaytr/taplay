@@ -1,6 +1,7 @@
 name: Kart yayini
 # Panelde degisen kartlari 10 dakikada bir sifreli dosya olarak yayinlar.
 # Gunde bir kez tum kartlari bastan esitler (silinen kartlar dahil).
+# QR menuleri de ayni gorevle menu/<adres>/ klasorlerine yayinlar.
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -27,12 +28,18 @@ jobs:
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
           KART_TEST: ${{ secrets.KART_TEST }}
+      - name: Menuleri esitle
+        # Menu adiminda hata olursa kartlarin yayini yine kaydedilir
+        continue-on-error: true
+        run: node tools/menu-yayin.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
       - name: Degisiklikleri kaydet
         run: |
           git config user.name "taplay-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add kart
+          git add kart menu
           if git diff --cached --quiet; then echo "Degisiklik yok"; exit 0; fi
-          git commit -q -m "Kartlar guncellendi"
+          git commit -q -m "Kartlar ve menuler guncellendi"
           git pull -q --rebase
           git push -q
