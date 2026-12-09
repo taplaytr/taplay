@@ -2,6 +2,7 @@ name: Kart yayini
 # Panelde degisen kartlari 10 dakikada bir sifreli dosya olarak yayinlar.
 # Gunde bir kez tum kartlari bastan esitler (silinen kartlar dahil).
 # QR menuleri de ayni gorevle menu/<adres>/ klasorlerine yayinlar.
+# TapGame'de 30 dakikadir hareketsiz masalari da siler.
 on:
   schedule:
     - cron: "*/10 * * * *"
@@ -32,6 +33,12 @@ jobs:
         # Menu adiminda hata olursa kartlarin yayini yine kaydedilir
         continue-on-error: true
         run: node tools/menu-yayin.mjs
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+      - name: Eski masalari temizle
+        # TapGame: 30 dakikadir hareketsiz masalari (oyuncu adlariyla birlikte) siler
+        continue-on-error: true
+        run: node tools/masa-temizle.mjs
         env:
           FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
       - name: Degisiklikleri kaydet
