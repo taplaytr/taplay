@@ -60,6 +60,8 @@ export default async function (ctx) {
     e.appendChild(a);
     e.appendChild(btn("Başla", "block", hazirla));
     e.appendChild(el("p", "note", "Bildiysen telefonu öne eğ ya da ekranın sağına dokun. Geçmek için geriye eğ ya da soluna dokun."));
+    const app = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+    if (IOS && !app) e.appendChild(el("p", "note", "İpucu: Safari’de Paylaş → Ana Ekrana Ekle yaparsan oyun adres çubuğu olmadan tam ekran açılır."));
     kok.appendChild(e);
   }
 
