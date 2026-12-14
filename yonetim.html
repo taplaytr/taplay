@@ -650,10 +650,10 @@ if(!ROLE){msg("Bu hesabın panel yetkisi yok. Yönetici ile iletişime geç.");a
 msg("");TM.show();$("login").hidden=true;$("app").hidden=false;document.body.classList.add("ready");
 if(ROLE==="kasiyer"){sdKasiyerBoot(u);return}
 document.body.classList.remove("rk");
-$("nw").hidden=!canEdit();$("n_mg").hidden=!canEdit();$("n_od").hidden=!(canEdit()||isOwner());$("tg").hidden=true;$("kv").hidden=true;$("rp").hidden=true;$("n_tk").hidden=!canEdit();if(canEdit())teklifCount();$("n_adm").hidden=ROLE!=="yonetici";{const em=(u.email||"").toLowerCase();$("u_em2").textContent=em;$("u_rl2").textContent=ROLES[ROLE]||ROLE;if(isRoot())$("u_rl2").textContent="Sistem yöneticisi";$("u_av").textContent=(em[0]||"?").toUpperCase()}setNav("kartlar");$("bk").hidden=ROLE!=="yonetici";$("us").hidden=ROLE!=="yonetici";$("ib").hidden=ROLE!=="yonetici";
+$("nw").hidden=!canEdit();$("n_mg").hidden=!canEdit();/* Ödül sistemi yeni TapGame'de kapalı: bölüm gizli */$("n_od").hidden=true;$("tg").hidden=true;$("kv").hidden=true;$("rp").hidden=true;$("n_tk").hidden=!canEdit();if(canEdit())teklifCount();$("n_adm").hidden=ROLE!=="yonetici";{const em=(u.email||"").toLowerCase();$("u_em2").textContent=em;$("u_rl2").textContent=ROLES[ROLE]||ROLE;if(isRoot())$("u_rl2").textContent="Sistem yöneticisi";$("u_av").textContent=(em[0]||"?").toUpperCase()}setNav("kartlar");$("bk").hidden=ROLE!=="yonetici";$("us").hidden=ROLE!=="yonetici";$("ib").hidden=ROLE!=="yonetici";
 $("usr").hidden=true;$("q").hidden=false;HMLOAD=new Promise(r=>{HMRES=r});load();sdNavCheck();mnNavCheck();goView("ana")});
 const ROLES={sahip:"İşletme sahibi",kasiyer:"Kasiyer"};
-const ROLE_ACK={sahip:"Yalnız senin verdiğin kartları, firmaları, mekânları, kartvizitleri ve sadakat programlarını görür. İstatistik ve Excel raporu alır, linki ve QR’ı kopyalar, IBAN bilgisini görür. Hiçbir bilgiyi, temayı, logoyu, linki ya da PDF’i değiştiremez. Oyun verdiysen ödül kodu onaylar; sadakat verdiysen damga/ödül verir ve düzeltme yapar. Kullanıcılar ekranını göremez.",kasiyer:"Yalnız seçtiğin sadakat programının kasa (damga) ekranını görür. Başka hiçbir kartı, raporu ya da ayarı göremez."};
+const ROLE_ACK={sahip:"Yalnız senin verdiğin kartları, firmaları, mekânları, kartvizitleri ve sadakat programlarını görür. İstatistik ve Excel raporu alır, linki ve QR’ı kopyalar, IBAN bilgisini görür. Hiçbir bilgiyi, temayı, logoyu, linki ya da PDF’i değiştiremez. Sadakat verdiysen damga/ödül verir ve düzeltme yapar. Kullanıcılar ekranını göremez.",kasiyer:"Yalnız seçtiğin sadakat programının kasa (damga) ekranını görür. Başka hiçbir kartı, raporu ya da ayarı göremez."};
 const ROLE_ESKI={yonetici:"Eski: Yönetici",editor:"Eski: Editör",izleyici:"Eski: İzleyici"};
 const isOwner=()=>ROLE==="sahip";
 function waNum(v){let d=String(v||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);if(d.length===11&&d[0]==="0")d="90"+d.slice(1);else if(d.length===10&&d[0]==="5")d="90"+d;return d}
@@ -1564,7 +1564,7 @@ const tt=mkEl("div");tt.appendChild(mkEl("h1","margin:0",V.ad));tt.appendChild(m
 const bar=mkEl("div");bar.className="tgbar";
 if(canEdit()){const sb=mkEl("button",null,V.dur?"▶ Mekânı başlat":"⏸ Mekânı durdur");sb.className="tgb "+(V.dur?"ac":"rd");sb.onclick=async()=>{const on=!V.dur;if(!confirm(on?"Bu mekânın "+V.items.length+" masası durdurulsun mu? Müşteriler kartı okutunca “kullanımda değil” ekranını görür.":"Mekân yeniden başlatılsın mı? Tek tek pasif yaptığın masalar pasif kalır."))return;try{await tgApply(V.items,{mekanDur:on},on?"Durduruluyor":"Başlatılıyor");tst(on?"Mekân durduruldu ✓":"Mekân başlatıldı ✓",true);msg("");await load()}catch(x){msg("Yapılamadı: "+(x.code||x.message))}};bar.appendChild(sb)}
 const qz=mkEl("button",null,"⬇ QR'lar (ZIP)");qz.className="tgb dk";qz.onclick=()=>tgQrZip(V);bar.appendChild(qz);const lk=mkEl("button",null,"⧉ Tüm linkler");lk.className="tgb";lk.onclick=()=>tgCopy(V.items.map(c=>"Masa "+(c.masa||"?")+": "+BASE+c.id).join("\n"),V.items.length+" masanın linki kopyalandı ✓");bar.appendChild(lk);
-if(canEdit()||isOwner()){const ob=mkEl("button",null,"🎁 Kod onayla");ob.className="tgb";ob.onclick=()=>goView("odul");bar.appendChild(ob)}v.appendChild(bar);
+v.appendChild(bar);
 if(V.dur)v.appendChild(mkEl("div","background:#fdecea;color:#7a1d16;border-radius:12px;padding:12px 14px;font-weight:600;margin-bottom:14px","⏸ Bu mekân durduruldu. Masa kartları şu an çalışmıyor."));
 const sbx=mkEl("div");v.appendChild(sbx);tgStats(V,sbx);
 // masalar
@@ -2421,7 +2421,7 @@ mkb(t.durum==="yeni"?"Görüşüldü olarak işaretle":"Yeniye al","b2",async()=
 if(ROLE==="yonetici")mkb("Sil","bd",async()=>{if(confirm("Bu teklif silinsin mi?")){await deleteDoc(doc(db,"teklifler",t.id));teklifView();teklifCount()}});
 d.appendChild(bar);v.appendChild(d)})}
 
-function tgCount(){const e=$("c_tg");if(e)e.textContent=GAME.length?venues().length:"";const hideTG=isOwner()&&!GAME.length;["n_tgh","n_tg"].forEach(i=>$(i).hidden=hideTG);$("n_od").hidden=hideTG||!(canEdit()||isOwner())}
+function tgCount(){const e=$("c_tg");if(e)e.textContent=GAME.length?venues().length:"";const hideTG=isOwner()&&!GAME.length;["n_tgh","n_tg"].forEach(i=>$(i).hidden=hideTG);$("n_od").hidden=true}
 function stats(){const el=$("stats");if(!el)return;const tot=ALL.length,act=ALL.filter(c=>c.aktif!==false).length,firms=groupsOf().size,sc=ALL.reduce((s,c)=>s+okT(c),0);
 $("c_k").textContent=tot;el.innerHTML="";[["Toplam okutma",sc.toLocaleString("tr"),"k"],["Kart",tot],["Aktif kart",act],["Firma",firms]].forEach(([l,v,k])=>{const d=mkEl("div");d.className="st"+(k?" "+k:"");d.appendChild(mkEl("small",null,l));d.appendChild(mkEl("b",null,String(v)));el.appendChild(d)})}
 </script>
