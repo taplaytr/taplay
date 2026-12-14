@@ -166,6 +166,18 @@ function ust() {
   return top;
 }
 
+// iPhone Safari adres cubugunu gizletmez; ana ekrana eklenen TapGame uygulama gibi tam ekran acilir.
+const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const UYGULAMA = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+function ipucuGoster() { try { return IOS && !UYGULAMA && localStorage.getItem("tg_a2hs") !== "1"; } catch (e) { return IOS && !UYGULAMA; } }
+function tamEkranIpucu() {
+  const k = el("section", "a2hs");
+  k.appendChild(el("h3", null, "Tam ekran oyna"));
+  k.appendChild(el("p", null, "Adres çubuğu olmadan oynamak için Safari’de Paylaş düğmesine (ya da ••• menüsüne), sonra Ana Ekrana Ekle’ye dokun. TapGame ana ekrandaki simgesinden uygulama gibi açılır."));
+  k.appendChild(btn("Tamam", "ghost", () => { try { localStorage.setItem("tg_a2hs", "1"); } catch (e) { /* gizli sekme */ } k.remove(); }));
+  return k;
+}
+
 function masaBolumu() {
   const m = el("section", "masa"); const ov = el("div", "oval");
   if (!M) {
@@ -217,7 +229,7 @@ function oneCikanlar() {
 function ciz() {
   if (document.querySelector(".oyun")) return;      // oyun acikken ana ekrani bozma
   const app = $("#app"); const y = window.scrollY; app.textContent = "";
-  app.appendChild(ust()); app.appendChild(masaBolumu()); app.appendChild(oneCikanlar());
+  app.appendChild(ust()); app.appendChild(masaBolumu()); if (ipucuGoster()) app.appendChild(tamEkranIpucu()); app.appendChild(oneCikanlar());
   const fl = el("div", "fl"); fl.setAttribute("role", "toolbar"); fl.setAttribute("aria-label", "Oyunları süz");
   [["hepsi", "Hepsi"], ["klasik", "Klasik"], ["grup", "Grup"], ["ikili", "İkili"], ["tek", "Tek kişi"], ["hazir", "Hemen oyna"]].forEach(([k, ad]) => {
     const b = el("button", null, ad); b.type = "button"; b.setAttribute("aria-pressed", String(filtre === k));
