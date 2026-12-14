@@ -1,0 +1,87 @@
+name: Saglik kontrolu
+# Her sabah (Turkiye saatiyle ~08:23) siteyi, kartlari, otomatik gorevleri ve Firebase'i kontrol eder.
+# Yalniz kontrol eder: hicbir dosyayi degistirmez, silmez, yayinlamaz. Icinde sifre ya da anahtar yoktur.
+# Bir sorun bulursa gorev "basarisiz" olur ve GitHub bu gorevi yukleyen hesaba e-posta gonderir.
+# Elle denemek icin: Actions > Saglik kontrolu > Run workflow.
+on:
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: saglik
+  cancel-in-progress: true
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kontrol et
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPO: ${{ github.repository }}
+        run: |
+          SITE="https://taplay.com.tr"
+          SORUN=0
+          sorun() { echo "::error::$1"; SORUN=1; }
+          tamam() { echo "TAMAM: $1"; }
+
+          # 1) Sayfalar aciliyor mu (gecici aksakliklarda yanlis alarm olmasin diye 3 deneme)
+          sayfa() {
+            for i in 1 2 3; do
+              k=$(curl -sS -L -o /dev/null -w "%{http_code}" --max-time 30 "$SITE/$1" || echo 000)
+              [ "$k" = "200" ] && { tamam "$2 aciliyor"; return; }
+              sleep 20
+            done
+            sorun "$2 acilmiyor (son yanit: $k). Adres: $SITE/$1"
+          }
+          sayfa "" "Ana sayfa"
+          sayfa "k.html" "Kart sayfasi (k.html)"
+          sayfa "tapgame.html" "TapGame"
+          sayfa "yonetim.html" "Panel"
+          sayfa "sifre.html" "Sifre belirleme sayfasi"
+
+          # 2) Hazir kart dosyalari yayinda mi (kart adlari kayitlara yazilmaz)
+          h=$(curl -sS --max-time 30 "$SITE/kart/hazir.json" || true)
+          if echo "$h" | jq -e '.tam == true' >/dev/null 2>&1; then tamam "Hazir kart listesi yayinda"; else sorun "Hazir kart listesi (kart/hazir.json) okunamadi ya da bozuk"; fi
+          ornek=$(ls kart | grep -E '^[0-9a-f]{32}\.json$' | head -1 || true)
+          if [ -n "$ornek" ]; then
+            k=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 "$SITE/kart/$ornek" || echo 000)
+            [ "$k" = "200" ] && tamam "Ornek kart dosyasi sitede aciliyor" || sorun "Ornek bir kart dosyasi sitede acilmiyor (yanit: $k)"
+          else
+            sorun "Depoda hic hazir kart dosyasi yok"
+          fi
+
+          # 3) Kart yayini son 26 saatte tam esitleme yapmis mi
+          tam=$(jq -r '.tam // 0' kart/_durum.json 2>/dev/null || echo 0)
+          simdi=$(( $(date +%s) * 1000 ))
+          if [ "$tam" -gt 0 ] && [ $(( (simdi - tam) / 3600000 )) -lt 26 ]; then tamam "Kart yayini son 26 saatte tam esitleme yapmis"; else sorun "Kart yayini 26 saattir tam esitleme yapmamis (kart-yayin gorevine bakin)"; fi
+
+          # 4) Otomatik gorevlerin son calismalari
+          gorev() {
+            sonuclar=$(curl -sS --max-time 30 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/$DEPO/actions/workflows/$1/runs?per_page=$2&status=completed" | jq -r '[.workflow_runs[].conclusion] | join(" ")' 2>/dev/null || true)
+            if [ -z "$sonuclar" ]; then sorun "$3: calisma bilgisi alinamadi"; return; fi
+            if echo " $sonuclar " | grep -q " success "; then tamam "$3: son $2 calismadan en az biri basarili"; else sorun "$3: son $2 calismanin hicbiri basarili degil ($sonuclar)"; fi
+          }
+          gorev kart-yayin.yml 6 "Kart yayini gorevi"
+          gorev istat-topla.yml 2 "Istatistik toplama gorevi"
+
+          # 5) Firebase cevap veriyor mu (herkese acik referans listesinden 1 kayit okur: gunde 1 okuma)
+          k=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 30 "https://firestore.googleapis.com/v1/projects/taplay-c75bf/databases/(default)/documents/referanslar?pageSize=1" || echo 000)
+          [ "$k" = "200" ] && tamam "Firebase cevap veriyor" || sorun "Firebase cevap vermiyor ya da gunluk sinir dolmus olabilir (yanit: $k)"
+
+          # 6) https sertifikasinin suresi
+          bitis=$(echo | openssl s_client -servername taplay.com.tr -connect taplay.com.tr:443 2>/dev/null | openssl x509 -noout -enddate 2>/dev/null | cut -d= -f2 || true)
+          if [ -n "$bitis" ]; then
+            gun=$(( ( $(date -d "$bitis" +%s) - $(date +%s) ) / 86400 ))
+            [ "$gun" -ge 14 ] && tamam "Guvenlik sertifikasi $gun gun daha gecerli" || sorun "Guvenlik sertifikasinin bitmesine $gun gun kaldi (GitHub Pages ayarlarina bakin)"
+          else
+            sorun "Guvenlik sertifikasi okunamadi"
+          fi
+
+          echo
+          if [ "$SORUN" = "1" ]; then echo "SONUC: Sorun var. Yukaridaki kirmizi satirlara bakin."; exit 1; fi
+          echo "SONUC: Her sey yolunda."
