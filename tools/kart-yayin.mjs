@@ -7,12 +7,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 
-export const TUZ = "taplay-kart-v1", TUR = 100000;
+export const TUZ = "taplay-kart-v1", TUR = 100000, SURUM = 2;
 // k.html'in kullandigi alanlar. Sahip e-postalari (sh, sahipler), sayaclar ve zamanlar ASLA dosyaya girmez.
 // IBAN, alici adi (ad) ve banka da girmez: kod kirma ile toplu sizinti olmasin diye k.html bunlari Firebase'den okur.
 // Kartta IBAN varsa dosyaya yalniz "ib": true isareti konur.
 export const ALAN = ["aktif","tur","git","isletme","slogan","insta","tiktok","whatsapp","randevu","wakanal","tel",
-  "google","harita","web","menu","trip","hotels","pdfn","vcard","tema","light","logo",
+  "google","harita","web","menu","trip","hotels","trendyol","pdfn","vcard","tema","light","logo",
   "hascover","hasfoto","hidetp","hideig","nofoot","unvan","firma","eposta","tel2","tel3","linkedin","xhesap",
   "youtube","adres","kvtema","sp"];
 const KOD = /^[a-z0-9]{2,40}$/;
@@ -35,13 +35,21 @@ export function coz(key, txt) { // test ve dogrulama icin
 const ozet = (key, ...parca) => { const h = crypto.createHmac("sha256", key); parca.forEach(p => h.update(p)); return h.digest("hex").slice(0, 24); };
 const ms = t => (t && typeof t.toMillis === "function") ? t.toMillis() : 0;
 
+// TapGame (tur "oyun") kartlarinin oyun sayfasinin kullandigi alanlar: tapgame.html Firebase'e hic gitmez.
+export const OYUN_ALAN = ["mekanAd","masa","saatAc","saatKapa","konum","lat","lng","mekanDur","masaPasif"];
 function alanlar(d) {
   const o = {};
-  for (const k of ALAN) {
+  const ekle = k => {
     const v = d[k];
     if (typeof v === "string") { if (v !== "") o[k] = v.slice(0, 300000); }
     else if (typeof v === "boolean") o[k] = v;
     else if (typeof v === "number" && Number.isFinite(v)) o[k] = v;
+  };
+  ALAN.forEach(ekle);
+  if (d.tur === "oyun") {
+    OYUN_ALAN.forEach(ekle);
+    ["mekanAd","masa","saatAc","saatKapa","konum"].forEach(k => { if (typeof o[k] === "string") o[k] = o[k].slice(0, 80); });
+    if (Array.isArray(d.oyunkapali)) o.oyunkapali = d.oyunkapali.filter(x => typeof x === "string" && /^[a-z0-9]{1,20}$/.test(x)).slice(0, 60);
   }
   if (typeof d.iban === "string" && d.iban.trim() !== "") o.ib = true;
   return o;
@@ -75,7 +83,8 @@ export async function calistir(db, {kok = ".", test = [], simdi = Date.now(), lo
   try { durum = Object.assign(durum, JSON.parse(await fs.readFile(dpath, "utf8"))); } catch (e) {}
   const hepsi = !test.length || test.includes("hepsi");
   const izinli = kod => KOD.test(kod) && (hepsi || test.includes(kod));
-  const tam = !durum.tam || simdi - durum.tam > 23 * 3600e3;
+  // SURUM degisince (dosyaya yeni alan eklenince) bir kez tum kartlar bastan yazilir.
+  const tam = !durum.tam || simdi - durum.tam > 23 * 3600e3 || durum.v !== SURUM;
   let yaz = 0, sil = 0, okuma = 0, degisti = false;
   const yeniK = tam ? {} : Object.assign({}, durum.k);
   const yazDosya = async (ad, icerik) => { await fs.writeFile(path.join(dir, ad), icerik); };
@@ -102,7 +111,7 @@ export async function calistir(db, {kok = ".", test = [], simdi = Date.now(), lo
     const {id, key} = anahtar(kod);
     const dOz = ozet(key, JSON.stringify(alanlar(d)), String(ms(d.guncel)));
     const eski = durum.k[id];
-    if (tam && eski && eski.d === dOz) { yeniK[id] = eski; continue; } // degismemis: dosyalari yeniden okuma
+    if (tam && eski && eski.d === dOz && durum.v === SURUM) { yeniK[id] = eski; continue; } // degismemis: dosyalari yeniden okuma
     const {o, pdf} = await paket(db, kod, d);
     const ic = Buffer.from(JSON.stringify(o)), oz = ozet(key, ic, pdf || "");
     if (!eski || eski.h !== oz) {
@@ -122,8 +131,8 @@ export async function calistir(db, {kok = ".", test = [], simdi = Date.now(), lo
   const hz = JSON.stringify({tam: hepsi}), hp = path.join(dir, "hazir.json");
   let hzEski = ""; try { hzEski = await fs.readFile(hp, "utf8"); } catch (e) {}
   if (hzEski !== hz) { await fs.writeFile(hp, hz); degisti = true; }
-  const yeniDurum = {son, sonS, tam: tam ? simdi : durum.tam, k: yeniK};
-  if (degisti || tam || son !== durum.son || sonS !== durum.sonS) await fs.writeFile(dpath, JSON.stringify(yeniDurum));
+  const yeniDurum = {v: SURUM, son, sonS, tam: tam ? simdi : durum.tam, k: yeniK};
+  if (degisti || tam || son !== durum.son || sonS !== durum.sonS || durum.v !== SURUM) await fs.writeFile(dpath, JSON.stringify(yeniDurum));
   log(`${tam ? "Tam" : "Artımlı"} eşitleme: ${yaz} kart yazıldı, ${sil} kart silindi, yaklaşık ${okuma} okuma.`);
   return {tam, yaz, sil, okuma};
 }
