@@ -42,7 +42,7 @@ body.light h1{background:none;color:var(--tx);-webkit-text-fill-color:var(--tx)}
 .i-ig{background:linear-gradient(45deg,#f9a03f,#e1306c 55%,#833ab4)}.i-wa{background:#25d366}.i-tt{background:#000;border:1px solid #333}
 .i-web,.i-menu{background:color-mix(in srgb,var(--ac) 18%,transparent)}.i-web svg,.i-menu svg{stroke:var(--ac2)}
 body.light .i-web,body.light .i-menu{background:#2a2312}body.light .i-web svg,body.light .i-menu svg{stroke:#e6c987}
-.i-map{background:#ea4335}.i-pdf{background:#d93025}.i-trip{background:#34e0a1}.i-ht{background:#d32f2f}.i-tel{background:#2e7d32}.i-rd{background:linear-gradient(135deg,var(--ac),var(--ac2))}.i-vc{background:color-mix(in srgb,var(--ac) 18%,transparent)}.i-vc svg{stroke:var(--ac2)}
+.i-map{background:#ea4335}.i-pdf{background:#d93025}.i-trip{background:#34e0a1}.i-ht{background:#d32f2f}.i-ty{background:#f27a1a}.ic svg.tyl{width:46px;height:46px}.i-tel{background:#2e7d32}.i-rd{background:linear-gradient(135deg,var(--ac),var(--ac2))}.i-vc{background:color-mix(in srgb,var(--ac) 18%,transparent)}.i-vc svg{stroke:var(--ac2)}
 .tx{flex:1;min-width:0;display:flex;flex-direction:column}.tx b{font-weight:650;font-size:16px}.tx small{color:var(--mu);font-size:12.5px;font-weight:500;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ar{margin-left:auto;color:var(--ac);font-size:22px;line-height:1}
 .vc{background:transparent;border-style:dashed;box-shadow:none}
@@ -95,14 +95,14 @@ let LANG=(()=>{try{const s=localStorage.getItem("tp_lang");if(s==="tr"||s==="en"
 const S={
  tr:{nf:"Bilgi bulunamadı",yeni:"Kart bulunamadı. Kart yeni hazırlandıysa birkaç dakika sonra tekrar deneyin.",err:"Bağlantı hatası, tekrar deneyin",pdfo:"PDF açılıyor...",pdff:"PDF açılamadı, tekrar deneyin",
   rd:["Randevu Al","Online randevu oluştur"],wa:["WhatsApp","Mesaj gönder"],wk:["WhatsApp Kanalımız","Duyuruları takip et"],gg:["Google'da Yorum Yap","Deneyimini paylaş"],
-  mp:["Konum / Yol Tarifi","Haritada aç"],web:["Web Sitemiz",""],mn:["Menü","Menüyü görüntüle"],pdf:["PDF'i Aç","Menü / katalog"],tr:["Tripadvisor","Yorumlar"],ht:["Hotels.com'da Yorum Yap","Konaklamanı değerlendir"],tel:["Bizimle İletişime Geçin","Bizi arayın"],
+  mp:["Konum / Yol Tarifi","Haritada aç"],web:["Web Sitemiz",""],mn:["Menü","Menüyü görüntüle"],pdf:["PDF'i Aç","Menü / katalog"],tr:["Tripadvisor","Yorumlar"],ty:["Trendyol Mağazamız","Ürünlerimizi inceleyin"],ht:["Hotels.com'da Yorum Yap","Konaklamanı değerlendir"],tel:["Bizimle İletişime Geçin","Bizi arayın"],
   vc:["Rehbere Ekle","Kişilere kaydet"],vcok:"Kişi dosyası indirildi, açıp kaydedin",vcerr:"Kaydedilemedi, tekrar deneyin",opening:"Açılıyor...",openf:"Açılamadı, tekrar deneyin",
   bank:"Banka Havale / EFT",holder:"Alıcı Adı / Ticari Unvan",copy:"Kopyala",cpn:"Alıcı adı kopyalandı ✓",cpi:"IBAN kopyalandı ✓",sel:"Seçerek kopyalayın",
   warn:"⚠️ <b>Güvenliğiniz için:</b> Havale/EFT yapmadan önce banka uygulamanızda çıkan alıcı adının yukarıdaki ad ile aynı olduğunu kontrol edin. Bilgilerin doğruluğunu ödeme yapacağınız kurumla da ayrıca teyit edin. Farklıysa ya da emin değilseniz para göndermeyin.",
   foot:"Bu sayfa <b>TAPLAY</b> tarafından hazırlanmıştır."},
  en:{nf:"Not found",yeni:"Card not found. If it was just set up, please try again in a few minutes.",err:"Connection error, please try again",pdfo:"Opening PDF...",pdff:"Couldn't open the PDF, please try again",
   rd:["Book an Appointment","Book online"],wa:["WhatsApp","Send a message"],wk:["Our WhatsApp Channel","Follow our updates"],gg:["Review us on Google","Share your experience"],
-  mp:["Location / Directions","Open in Maps"],web:["Our Website",""],mn:["Menu","View the menu"],pdf:["Open PDF","Menu / catalogue"],tr:["Tripadvisor","Reviews"],ht:["Review us on Hotels.com","Rate your stay"],tel:["Contact Us","Give us a call"],
+  mp:["Location / Directions","Open in Maps"],web:["Our Website",""],mn:["Menu","View the menu"],pdf:["Open PDF","Menu / catalogue"],tr:["Tripadvisor","Reviews"],ty:["Our Trendyol Store","Browse our products"],ht:["Review us on Hotels.com","Rate your stay"],tel:["Contact Us","Give us a call"],
   vc:["Save Contact","Add to your contacts"],vcok:"Contact file downloaded, open it to save",vcerr:"Couldn't save, please try again",opening:"Opening...",openf:"Couldn't open, please try again",
   bank:"Bank Transfer",holder:"Account Holder",copy:"Copy",cpn:"Name copied ✓",cpi:"IBAN copied ✓",sel:"Select the text to copy",
   warn:"⚠️ <b>For your safety:</b> Before sending money, check that the recipient name shown in your banking app matches the name above. Confirm the details with the business as well. If anything differs or you are unsure, do not send money.",
@@ -125,6 +125,7 @@ harita:["i-map",'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7
 web:["i-web",'<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>'],
 menu:["i-menu",'<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2.5 1.5-3 5-3 8h3"/></svg>'],
 hotels:["i-ht",'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V6M3 13h18v5M21 13v-1.5A3.5 3.5 0 0 0 17.5 8H11v5"/><circle cx="7" cy="10" r="2"/></svg>'],
+trendyol:["i-ty",'<svg class="tyl" viewBox="0 0 46 46"><rect y="15" width="46" height="16" fill="#000"/><text x="23" y="27.3" text-anchor="middle" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="600" letter-spacing="-.2">trendyol</text></svg>'],
 trip:["i-trip",'<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="8" cy="12" r="3.6"/><circle cx="16" cy="12" r="3.6"/><circle cx="8" cy="12" r="1" fill="#000"/><circle cx="16" cy="12" r="1" fill="#000"/></svg>'],
 tel:["i-tel",'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>'],
 pdf:["i-pdf",'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>'],
@@ -200,6 +201,7 @@ if(d.menu)add("menu",t("mn")[0],t("mn")[1],u(d.menu));
 if(d.pdfn>0){const a=add("pdf",t("pdf")[0],t("pdf")[1],"#");a.onclick=async ev=>{ev.preventDefault();const b=a.querySelector("b");b.textContent=t("opening");try{location.href=await pdfUrl(d.pdfn)}catch(e){b.textContent=t("openf")}}}
 if(d.trip)add("trip",t("tr")[0],t("tr")[1],u(d.trip));
 if(d.hotels)add("hotels",t("ht")[0],t("ht")[1],u(d.hotels));
+if(d.trendyol)add("trendyol",t("ty")[0],t("ty")[1],u(d.trendyol));
 if(d.tel)add("tel",t("tel")[0],t("tel")[1],"tel:"+String(d.tel).replace(/[^0-9+]/g,""));
 if(d.vcard===true&&(d.tel||d.whatsapp)){const a=add("vcard",t("vc")[0],t("vc")[1],"#","vc");a.onclick=ev=>{ev.preventDefault();saveContact(d)}}
 if(d.iban){const r=String(d.iban).replace(/\s/g,"").toUpperCase();$("B").hidden=false;$("bt").textContent=t("bank");$("nl").textContent=t("holder");$("nm").textContent=d.ad||"";
@@ -548,7 +550,7 @@ const ref=doc(db,"cards",code);let d;
 const st=await statikAl();
 if(st){if(st._yok)return fail(t("yeni"));if(st.aktif===false)return fail(t("nf"));d=D=st}
 else{const s=await getDoc(ref);if(!s.exists()||s.data().aktif===false)return fail(t("nf"));d=D=s.data()}
-const T={insta:v=>"https://instagram.com/"+encodeURIComponent(v),whatsapp:v=>"https://wa.me/"+waNum(v),tiktok:v=>"https://www.tiktok.com/@"+encodeURIComponent(String(v).replace(/^@/,"")),randevu:u,wakanal:u,google:u,harita:u,web:u,menu:u,trip:u,hotels:u,tel:v=>"tel:"+String(v).replace(/[^0-9+]/g,"")};
+const T={insta:v=>"https://instagram.com/"+encodeURIComponent(v),whatsapp:v=>"https://wa.me/"+waNum(v),tiktok:v=>"https://www.tiktok.com/@"+encodeURIComponent(String(v).replace(/^@/,"")),randevu:u,wakanal:u,google:u,harita:u,web:u,menu:u,trip:u,hotels:u,trendyol:u,tel:v=>"tel:"+String(v).replace(/[^0-9+]/g,"")};
 const ks=Object.keys(T).filter(x=>d[x]);if(d.pdfn>0)ks.push("pdf");
 if(d.git==="oyun"&&!NR){await wait(count(ref),1200);location.replace("tapgame.html?c="+encodeURIComponent(code));return}
 if(d.tur==="kartvizit"){await ibanAl(d,ref);await kartvizit(d,ref);return}
